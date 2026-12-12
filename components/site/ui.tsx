@@ -4,7 +4,7 @@ import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 
 /** Links to the contact form with the matching subject already selected. */
-export const contactHref = (topic: string) => `/?topic=${topic}#contact`;
+export const contactHref = (topic: string) => `/contact?topic=${topic}#contact`;
 
 type Props = { children: ReactNode; className?: string };
 

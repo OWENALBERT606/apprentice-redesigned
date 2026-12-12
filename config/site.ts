@@ -7,7 +7,7 @@ export const siteConfig = {
       "APPRENTICE is a nonprofit organization committed to empowering communities in South Sudan by enhancing economic well-being, promoting social equity, and ensuring environmental sustainability. Through targeted initiatives and collaborative efforts, we strive to create lasting change that benefits current and future generations, fostering a brighter and more equitable future for all.",
     // Shown in the contact section and footer. Anything left empty is hidden.
     contact: {
-      email: "",
+      emails: ["info@apprenticengo.org", "admin@apprenticengo.org"],
       phone: "",
       address: "",
     },

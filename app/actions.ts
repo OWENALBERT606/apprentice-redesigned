@@ -7,6 +7,7 @@ import { contactTopics } from "@/components/site/content";
 const schema = z.object({
   name: z.string().trim().min(1, "Enter your name.").max(100),
   email: z.string().trim().email("Enter an email address we can reply to."),
+  phone: z.string().trim().max(40, "Enter a shorter phone number."),
   topic: z.string(),
   message: z.string().trim().min(1, "Write a short message.").max(5000),
 });
@@ -28,6 +29,7 @@ export async function sendMessage(
   const values = {
     name: text("name"),
     email: text("email"),
+    phone: text("phone"),
     topic: text("topic"),
     message: text("message"),
   };
@@ -58,7 +60,7 @@ export async function sendMessage(
     return failed;
   }
 
-  const { name, email, topic, message } = parsed.data;
+  const { name, email, phone, topic, message } = parsed.data;
   const subject =
     contactTopics.find((t) => t.value === topic)?.label ?? "Website message";
 
@@ -68,7 +70,7 @@ export async function sendMessage(
       to: CONTACT_TO_EMAIL,
       replyTo: email,
       subject: `${subject} (${name.replace(/\s+/g, " ")})`,
-      text: `From: ${name} <${email}>\nSubject: ${subject}\n\n${message}`,
+      text: `From: ${name} <${email}>\n${phone ? `Phone: ${phone}\n` : ""}Subject: ${subject}\n\n${message}`,
     });
     if (error) throw error;
     return { status: "sent" };

@@ -392,7 +392,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <div className="mt-9">
-                <ArrowButton href="/#contact">Contact us</ArrowButton>
+                <ArrowButton href="/contact">Contact us</ArrowButton>
               </div>
             </div>
           </Container>

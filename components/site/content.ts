@@ -4,7 +4,7 @@ export const navLinks = [
   { href: "/programs", label: "Programs" },
   { href: "/#how-we-work", label: "How we work" },
   { href: "/#get-involved", label: "Get involved" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /**

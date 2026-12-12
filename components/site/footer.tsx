@@ -27,8 +27,8 @@ const linkStyle =
   "inline-block py-1.5 text-white/85 underline-offset-4 transition-colors hover:text-brand-sky hover:underline";
 
 export function SiteFooter() {
-  const { email, phone, address } = siteConfig.contact;
-  const hasDetails = Boolean(email || phone || address);
+  const { emails, phone, address } = siteConfig.contact;
+  const hasDetails = Boolean(emails.length || phone || address);
 
   return (
     <footer className="overflow-x-clip bg-brand-ink text-white">
@@ -74,13 +74,13 @@ export function SiteFooter() {
           <div className="col-span-2 lg:col-span-1">
             <h2 className="text-lg font-semibold">Contact</h2>
             {hasDetails ? (
-              <ContactDetails className="mt-4 text-white/85" />
+              <ContactDetails className="mb-1.5 mt-4 text-white/85" />
             ) : (
               <p className="mt-3 py-1.5 leading-relaxed text-white/75">
                 Questions or ideas? We reply by email.
               </p>
             )}
-            <Link href="/#contact" className={linkStyle}>
+            <Link href="/contact" className={linkStyle}>
               Send us a message
             </Link>
           </div>

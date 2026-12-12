@@ -1,14 +1,23 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 import { sendMessage, type ContactState } from "@/app/actions";
 import { contactTopics } from "./content";
+
+type FieldName = "name" | "email" | "phone" | "message";
 
 const field =
   "mt-2 block w-full rounded-lg border-[#75879f] bg-white px-4 py-3 text-brand-navy focus:border-brand-blue focus:ring-brand-blue";
 
-export function ContactForm() {
+export function ContactForm({
+  children,
+  className = "bg-brand-mist",
+}: {
+  /** Heading shown above the fields. */
+  children?: ReactNode;
+  className?: string;
+}) {
   const requested = useSearchParams().get("topic");
   const topic =
     contactTopics.find((t) => t.value === requested)?.value ?? "other";
@@ -19,7 +28,7 @@ export function ContactForm() {
 
   if (state.status === "sent") {
     return (
-      <div role="status" className="rounded-[20px] bg-brand-mist p-8 sm:p-10">
+      <div role="status" className={`rounded-[20px] p-8 sm:p-10 ${className}`}>
         <p className="text-2xl font-semibold">Message sent</p>
         <p className="mt-2 text-brand-slate">
           Thank you for writing to us. We&apos;ll reply to the email address you
@@ -29,7 +38,7 @@ export function ContactForm() {
     );
   }
 
-  const error = (name: "name" | "email" | "message") => {
+  const error = (name: FieldName) => {
     const text = state.errors?.[name]?.[0];
     return text ? (
       <p
@@ -40,7 +49,7 @@ export function ContactForm() {
       </p>
     ) : null;
   };
-  const props = (name: "name" | "email" | "message") => ({
+  const props = (name: FieldName) => ({
     id: name,
     name,
     defaultValue: state.values?.[name],
@@ -55,8 +64,9 @@ export function ContactForm() {
     <form
       action={action}
       noValidate
-      className="rounded-[20px] bg-brand-mist p-6 sm:p-10"
+      className={`rounded-[20px] p-6 sm:p-10 ${className}`}
     >
+      {children}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="font-medium">
@@ -73,24 +83,33 @@ export function ContactForm() {
           {error("email")}
         </div>
       </div>
-      <div className="mt-5">
-        <label htmlFor="topic" className="font-medium">
-          What is this about?
-        </label>
-        {/* Remount when a "Donate" or "Volunteer" link changes the topic. */}
-        <select
-          key={`${topic}-${state.values?.topic}`}
-          id="topic"
-          name="topic"
-          defaultValue={state.values?.topic ?? topic}
-          className={field}
-        >
-          {contactTopics.map((t) => (
-            <option key={t.value} value={t.value}>
-              {t.label}
-            </option>
-          ))}
-        </select>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="phone" className="font-medium">
+            Phone (optional)
+          </label>
+          <input type="tel" autoComplete="tel" {...props("phone")} />
+          {error("phone")}
+        </div>
+        <div>
+          <label htmlFor="topic" className="font-medium">
+            What is this about?
+          </label>
+          {/* Remount when a "Donate" or "Volunteer" link changes the topic. */}
+          <select
+            key={`${topic}-${state.values?.topic}`}
+            id="topic"
+            name="topic"
+            defaultValue={state.values?.topic ?? topic}
+            className={field}
+          >
+            {contactTopics.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
       <div className="mt-5">
         <label htmlFor="message" className="font-medium">
