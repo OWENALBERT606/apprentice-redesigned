@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 const inter = Rethink_Sans({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "APPRENTICE - Under Maintenance",
+  title: "APPRENTICE | Community empowerment in South Sudan",
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
   keywords: [
@@ -82,9 +82,8 @@ export const metadata: Metadata = {
     creator: "@apprentice",
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+    icon: "/logo.png",
+    apple: "/logo.png",
   },
   manifest: `${siteConfig.url}/site.webmanifest`,
 };

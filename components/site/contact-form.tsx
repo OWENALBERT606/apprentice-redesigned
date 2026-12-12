@@ -1,0 +1,119 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useActionState } from "react";
+import { sendMessage, type ContactState } from "@/app/actions";
+import { contactTopics } from "./content";
+
+const field =
+  "mt-2 block w-full rounded-lg border-[#75879f] bg-white px-4 py-3 text-brand-navy focus:border-brand-blue focus:ring-brand-blue";
+
+export function ContactForm() {
+  const requested = useSearchParams().get("topic");
+  const topic =
+    contactTopics.find((t) => t.value === requested)?.value ?? "other";
+  const [state, action, pending] = useActionState<ContactState, FormData>(
+    sendMessage,
+    { status: "idle" }
+  );
+
+  if (state.status === "sent") {
+    return (
+      <div role="status" className="rounded-[20px] bg-brand-mist p-8 sm:p-10">
+        <p className="text-2xl font-semibold">Message sent</p>
+        <p className="mt-2 text-brand-slate">
+          Thank you for writing to us. We&apos;ll reply to the email address you
+          gave.
+        </p>
+      </div>
+    );
+  }
+
+  const error = (name: "name" | "email" | "message") => {
+    const text = state.errors?.[name]?.[0];
+    return text ? (
+      <p
+        id={`${name}-error`}
+        className="mt-1.5 text-sm font-medium text-red-700"
+      >
+        {text}
+      </p>
+    ) : null;
+  };
+  const props = (name: "name" | "email" | "message") => ({
+    id: name,
+    name,
+    defaultValue: state.values?.[name],
+    className: field,
+    ...(state.errors?.[name] && {
+      "aria-invalid": true,
+      "aria-describedby": `${name}-error`,
+    }),
+  });
+
+  return (
+    <form
+      action={action}
+      noValidate
+      className="rounded-[20px] bg-brand-mist p-6 sm:p-10"
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className="font-medium">
+            Your name
+          </label>
+          <input autoComplete="name" {...props("name")} />
+          {error("name")}
+        </div>
+        <div>
+          <label htmlFor="email" className="font-medium">
+            Email
+          </label>
+          <input type="email" autoComplete="email" {...props("email")} />
+          {error("email")}
+        </div>
+      </div>
+      <div className="mt-5">
+        <label htmlFor="topic" className="font-medium">
+          What is this about?
+        </label>
+        {/* Remount when a "Donate" or "Volunteer" link changes the topic. */}
+        <select
+          key={`${topic}-${state.values?.topic}`}
+          id="topic"
+          name="topic"
+          defaultValue={state.values?.topic ?? topic}
+          className={field}
+        >
+          {contactTopics.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="mt-5">
+        <label htmlFor="message" className="font-medium">
+          Message
+        </label>
+        <textarea rows={5} {...props("message")} />
+        {error("message")}
+      </div>
+      <div className="hidden" aria-hidden>
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+      {state.message && (
+        <p role="alert" className="mt-5 font-medium text-red-700">
+          {state.message}
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={pending}
+        className="mt-6 rounded-lg bg-brand-blue px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:opacity-60"
+      >
+        {pending ? "Sending…" : "Send message"}
+      </button>
+    </form>
+  );
+}

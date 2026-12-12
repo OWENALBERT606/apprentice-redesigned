@@ -25,6 +25,16 @@ export default withUt({
     },
     extend: {
       colors: {
+        // Sampled from the APPRENTICE logo
+        brand: {
+          navy: "#102044",
+          ink: "#0c1a38",
+          blue: "#0b73a5",
+          deep: "#095f89",
+          sky: "#54c5e4",
+          mist: "#eff5f9",
+          slate: "#4a5975",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
