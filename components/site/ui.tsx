@@ -51,6 +51,23 @@ export function RisingWords({ text }: { text: string }) {
   ));
 }
 
+/** A paragraph whose words light up as it is scrolled through. See globals.css. */
+export function LitText({ text, className = "" }: { text: string; className?: string }) {
+  const words = text.split(" ");
+  return (
+    <p className={`lit-text ${className}`}>
+      {words.map((word, index) => (
+        <Fragment key={index}>
+          {index > 0 && " "}
+          <span style={{ "--at": (index / words.length).toFixed(3) } as CSSProperties}>
+            {word}
+          </span>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 export function Heading({ children, className = "" }: Props) {
   return (
     <h2

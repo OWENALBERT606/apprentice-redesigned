@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "./content";
@@ -8,6 +9,7 @@ import { ArrowButton, Brand, Container, contactHref } from "./ui";
 
 /** With `overlay`, the header sits on the hero photo until the page scrolls. */
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -31,23 +33,28 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       <Container className="flex h-20 items-center justify-between gap-6">
         <Brand />
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-9">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`relative whitespace-nowrap font-medium transition-colors hover:text-brand-sky ${
-                overlay && link.href === "/" ? "text-brand-sky" : "text-white"
-              }`}
-            >
-              {link.label}
-              {overlay && link.href === "/" && (
-                <span
-                  aria-hidden
-                  className="absolute -right-2 -top-1 size-1.5 rounded-full bg-brand-sky"
-                />
-              )}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const exact = link.href === pathname;
+            const active = exact || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={exact ? "page" : active ? "true" : undefined}
+                className={`relative whitespace-nowrap font-medium transition-colors hover:text-brand-sky ${
+                  active ? "text-brand-sky" : "text-white"
+                }`}
+              >
+                {link.label}
+                {active && (
+                  <span
+                    aria-hidden
+                    className="absolute -right-2 -top-1 size-1.5 rounded-full bg-brand-sky"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
         <div className="hidden lg:block">
           <ArrowButton href={contactHref("donate")}>Donate</ArrowButton>

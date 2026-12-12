@@ -219,6 +219,15 @@ body {
   [data-reveal="pop"][data-state="shown"] {
     animation-name: pop;
   }
+  [data-reveal="deal"][data-state="shown"] {
+    animation-name: pop;
+  }
+  @media (min-width: 768px) {
+    [data-reveal="deal"][data-state="shown"] {
+      animation-name: deal;
+      animation-duration: 1.2s;
+    }
+  }
   [data-reveal="photo"][data-state="shown"] {
     animation: wipe 1.3s cubic-bezier(0.65, 0, 0.2, 1) var(--delay) backwards;
   }
@@ -245,6 +254,61 @@ body {
       animation: sink linear both;
       animation-timeline: scroll(root);
       animation-range: 0 700px;
+    }
+    .footer-mark {
+      animation: surface linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .page-hero-leave {
+      animation: leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 100px 460px;
+    }
+    .glide-up,
+    .glide-down {
+      animation: glide linear both;
+      animation-timeline: view();
+    }
+    .glide-down {
+      animation-direction: reverse;
+    }
+    .lit-text {
+      view-timeline: --lit;
+    }
+    .lit-text > span {
+      animation: light linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(16% + var(--at) * 26%)
+        cover calc(22% + var(--at) * 26%);
+    }
+    /* The line draws through the steps and lights each number as it arrives. */
+    .steps {
+      --from: 16%;
+      --length: 46%;
+      view-timeline: --steps;
+    }
+    @media (min-width: 768px) {
+      .steps {
+        --from: 20%;
+        --length: 32%;
+      }
+    }
+    .steps-line {
+      animation: draw-down linear both;
+      animation-timeline: --steps;
+      animation-range: cover var(--from) cover calc(var(--from) + var(--length));
+    }
+    @media (min-width: 768px) {
+      .steps-line {
+        animation-name: progress;
+      }
+    }
+    .step-number {
+      animation: step-on linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(var(--from) + var(--length) * var(--i) / 3)
+        cover calc(var(--from) + var(--length) * var(--i) / 3 + 3%);
     }
     .scroll-progress {
       animation: progress linear both;
@@ -282,6 +346,15 @@ body {
       calc(250ms + var(--word) * 70ms) backwards;
   }
 
+  .page-hero-text .rising-word > span {
+    animation: word 0.9s cubic-bezier(0.16, 1, 0.3, 1)
+      calc(150ms + var(--word) * 80ms) backwards;
+  }
+  .page-hero-text > p,
+  .page-hero-text > nav {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 450ms backwards;
+  }
+
   .hero-points > li {
     animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 600ms backwards;
   }
@@ -300,6 +373,21 @@ body {
   }
   .hero-carousel[data-paused="true"] .hero-timer {
     animation: none;
+  }
+
+  /* Answers open smoothly where the browser can animate to "auto" height. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+    .faq::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+    }
+    .faq[open]::details-content {
+      block-size: auto;
+    }
   }
 
   .petal-sway {
@@ -336,6 +424,52 @@ body {
   }
 }
 
+/* Cards start stacked on the middle one, then spread out. */
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateX(calc((1 - var(--i)) * 104%)) translateY(60px)
+      rotate(calc((var(--i) - 1) * 9deg)) scale(0.9);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 -48px;
+  }
+}
+
+@keyframes glide {
+  from {
+    translate: 0 32px;
+  }
+  to {
+    translate: 0 -32px;
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.22;
+  }
+}
+
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes step-on {
+  from {
+    background-color: #102044;
+    color: #54c5e4;
+    border-color: #4a5975;
+    scale: 0.82;
+  }
+}
+
 @keyframes wipe {
   from {
     clip-path: inset(100% 0 0 0 round 20px);
@@ -363,6 +497,12 @@ body {
 @keyframes sink {
   to {
     translate: 0 14%;
+  }
+}
+
+@keyframes surface {
+  from {
+    translate: 0 70%;
   }
 }
 

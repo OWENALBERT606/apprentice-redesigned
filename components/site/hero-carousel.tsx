@@ -175,7 +175,7 @@ export function HeroCarousel() {
                     {slide.action}
                   </ArrowButton>
                   <Link
-                    href="/#programs"
+                    href="/programs"
                     className="py-2 font-semibold underline decoration-brand-sky decoration-2 underline-offset-8 hover:text-brand-sky"
                   >
                     See our programs

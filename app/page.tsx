@@ -3,12 +3,9 @@ import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import {
   ArrowUpRight,
-  BookOpen,
   CircleCheck,
   Droplets,
   Eye,
-  GraduationCap,
-  HandHeart,
   HeartPulse,
   Laptop,
   Leaf,
@@ -24,6 +21,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { SiteHeader } from "@/components/site/header";
 import { CountUp, ScrollReveal } from "@/components/site/motion";
+import { programs } from "@/components/site/programs";
 import {
   ArrowButton,
   Container,
@@ -45,24 +43,6 @@ const commitments = [
   {
     title: "Environmental sustainability",
     text: "Progress today that protects land and water for tomorrow.",
-  },
-];
-
-const programs = [
-  {
-    icon: BookOpen,
-    title: "Education support",
-    text: "School supplies, tutoring and scholarship opportunities for children who need them most.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Youth mentorship and skills",
-    text: "Mentors and practical training that help young people move from learning into work.",
-  },
-  {
-    icon: HandHeart,
-    title: "Women's empowerment",
-    text: "Financial literacy, business training and small loans for women starting or growing a business.",
   },
 ];
 
@@ -114,10 +94,14 @@ const waysToHelp = [
 ];
 
 const initiatives = [
-  { icon: School, title: "Education for All" },
-  { icon: Droplets, title: "Clean Water Project" },
-  { icon: Laptop, title: "Digital literacy training" },
-  { icon: HeartPulse, title: "Community health education" },
+  { icon: School, title: "Education for All", slug: "education-support" },
+  { icon: Droplets, title: "Clean Water Project", slug: "clean-water" },
+  { icon: Laptop, title: "Digital literacy training", slug: "digital-literacy" },
+  {
+    icon: HeartPulse,
+    title: "Community health education",
+    slug: "community-health",
+  },
 ];
 
 const facts = [
@@ -229,7 +213,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="mt-9">
-                <ArrowButton href="/#how-we-work">How we work</ArrowButton>
+                <ArrowButton href="/about">Learn more about us</ArrowButton>
               </div>
             </div>
           </Container>
@@ -246,9 +230,9 @@ export default function HomePage() {
               <Heading>Practical help that opens doors</Heading>
             </div>
             <ul className="mt-9 grid gap-6 md:grid-cols-3">
-              {programs.map((program, index) => (
+              {programs.slice(0, 3).map((program, index) => (
                 <li
-                  key={program.title}
+                  key={program.slug}
                   data-reveal
                   style={{ "--i": index } as CSSProperties}
                   className="flex flex-col rounded-[20px] bg-brand-mist p-8"
@@ -258,14 +242,14 @@ export default function HomePage() {
                     {program.title}
                   </h3>
                   <p className="mb-8 mt-3 leading-relaxed text-brand-slate">
-                    {program.text}
+                    {program.summary}
                   </p>
                   <Link
-                    href={contactHref("programs")}
+                    href={`/programs/${program.slug}`}
                     className="group mt-auto flex items-center gap-2 border-t border-brand-navy/15 pt-6 font-semibold hover:text-brand-blue"
                   >
-                    Ask about this program
-                    <span className="sr-only">: {program.title}</span>
+                    Read more
+                    <span className="sr-only"> about {program.title}</span>
                     <ArrowUpRight
                       aria-hidden
                       className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -274,6 +258,9 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            <div data-reveal className="mt-9 text-center">
+              <ArrowButton href="/programs">See all programs</ArrowButton>
+            </div>
           </Container>
         </section>
 
@@ -393,12 +380,14 @@ export default function HomePage() {
               </p>
               <ul className="mt-9 grid gap-x-6 gap-y-5 border-b border-brand-navy/15 pb-9 sm:grid-cols-2">
                 {initiatives.map((item) => (
-                  <li
-                    key={item.title}
-                    className="flex items-center gap-4 text-lg font-semibold leading-snug"
-                  >
-                    <IconBadge icon={item.icon} />
-                    {item.title}
+                  <li key={item.title}>
+                    <Link
+                      href={`/programs/${item.slug}`}
+                      className="flex items-center gap-4 text-lg font-semibold leading-snug transition-colors hover:text-brand-blue"
+                    >
+                      <IconBadge icon={item.icon} />
+                      {item.title}
+                    </Link>
                   </li>
                 ))}
               </ul>
