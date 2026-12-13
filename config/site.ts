@@ -8,9 +8,9 @@ export const siteConfig = {
     // Shown in the contact section and footer. Anything left empty is hidden.
     contact: {
       emails: ["info@apprenticengo.org", "admin@apprenticengo.org"],
-      phone: "",
+      phone: "+211 912 032 689",
       // With country code, e.g. "+211 912 345 678". Turns on the WhatsApp button.
-      whatsapp: "",
+      whatsapp: "+211 921 007 803",
       address: "",
     },
     links: {
