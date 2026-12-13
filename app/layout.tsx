@@ -2,91 +2,65 @@ import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
 import "./globals.css";
 import { Support } from "@/components/site/support";
+import { JsonLd } from "@/components/site/json-ld";
 import { siteConfig } from "@/config/site";
+import { organization, organizationId, siteUrl } from "@/lib/seo";
 const inter = Rethink_Sans({ subsets: ["latin"], display: "swap" });
 
+const description =
+  "APPRENTICE is a nonprofit empowering communities in South Sudan through education, skills, health, clean water and sponsorship. Donate, volunteer or sponsor a child.";
+
 export const metadata: Metadata = {
-  title: "APPRENTICE | Community empowerment in South Sudan",
-  metadataBase: new URL(siteConfig.url),
-  description: siteConfig.description,
-  keywords: [
-    "South Sudan",
-"Nonprofit Organization",
-"Community Empowerment",
-"Economic Well-being",
-"Social Equity",
-"Environmental Sustainability",
-"Sustainable Development",
-"NGO in South Sudan",
-"Social Justice",
-"Economic Growth",
-"Environmental Stewardship",
-"Community Support",
-"Intergenerational Sustainability",
-"Community Initiatives",
-"Local Development",
-"APPRENTICE NGO",
-"APPRENTICE South Sudan",
-"APPRENTICE nonprofit",
-"APPRENTICE community empowerment",
-"APPRENTICE social equity",
-"APPRENTICE environmental sustainability",
-"APPRENTICE economic well-being",
-"APPRENTICE sustainable development",
-"APPRENTICE South Sudan initiatives",
-"APPRENTICE social justice",
-"South Sudan nonprofit",
-"community development",
-"empowering communities",
-"nonprofit organization",
-"sustainable initiatives",
-"economic empowerment",
-"social impact",
-"environmental conservation",
-"local development",
-"charity in South Sudan"
-  ],
-  authors: [
-    {
-      name: "apprentice",
-      url: "https://www.apprenticengo.org",
-    },
-  ],
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-US": "/en-US",
-    },
+  title: {
+    default: "APPRENTICE | Community empowerment in South Sudan",
+    template: "%s",
   },
-  creator: "apprentice",
+  metadataBase: new URL(siteConfig.url),
+  description,
+  applicationName: "APPRENTICE",
+  authors: [{ name: "APPRENTICE", url: siteUrl }],
+  creator: "APPRENTICE",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
+    url: siteUrl,
+    title: "APPRENTICE | Community empowerment in South Sudan",
+    description: description,
+    siteName: "APPRENTICE",
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
-    creator: "@apprentice",
+    title: "APPRENTICE | Community empowerment in South Sudan",
+    description,
   },
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
   },
-  manifest: `${siteConfig.url}/site.webmanifest`,
+  manifest: "/site.webmanifest",
+  // Set these in the hosting settings after adding the site to each search console.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
+};
+
+const siteMarkup = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "APPRENTICE",
+      inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -97,6 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
+        <JsonLd data={siteMarkup} />
         {children}
         <Support />
       </body>

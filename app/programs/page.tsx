@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Our programs | APPRENTICE",
   description,
   alternates: { canonical: "/programs" },
-  openGraph: { title: "Our programs", description, url: "/programs" },
+  openGraph: { title: "Our programs", description, url: "/programs", images: ["/opengraph-image"] },
 };
 
 export default function ProgramsPage() {

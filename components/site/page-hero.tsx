@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { breadcrumbs } from "@/lib/seo";
+import { JsonLd } from "./json-ld";
 import { Container, RisingWords } from "./ui";
 
 /** Photo banner for inner pages, matching the home page hero. */
@@ -76,6 +78,7 @@ export function PageHero({
           )}
           {trail && (
             <nav aria-label="Breadcrumb" className="mt-4">
+              <JsonLd data={breadcrumbs(trail)} />
               <ol className="flex flex-wrap gap-x-2.5 text-white/90">
                 {trail.map((item, index) => (
                   <li key={item.label} className="flex gap-x-2.5">

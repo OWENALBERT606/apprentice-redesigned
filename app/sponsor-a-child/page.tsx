@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "Sponsor a child | APPRENTICE",
   description,
   alternates: { canonical: "/sponsor-a-child" },
-  openGraph: { title: "Sponsor a child", description, url: "/sponsor-a-child" },
+  openGraph: { title: "Sponsor a child", description, url: "/sponsor-a-child", images: ["/opengraph-image"] },
 };
 
 export const revalidate = 60;

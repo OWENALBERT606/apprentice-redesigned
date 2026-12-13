@@ -7,6 +7,8 @@ import { formatDate } from "@/lib/labels";
 import { SiteFooter } from "./footer";
 import { SiteHeader } from "./header";
 import { ScrollReveal } from "./motion";
+import { absolute, organizationId } from "@/lib/seo";
+import { JsonLd } from "./json-ld";
 import { PageHero } from "./page-hero";
 import { RichText } from "./rich-text";
 import { Container, Heading, IconBadge, PetalMark } from "./ui";
@@ -113,6 +115,19 @@ export function PostArticle({
           alt={post.photo?.alt ?? ""}
         />
         <article className="py-12 lg:py-16">
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: post.title,
+              description: post.summary,
+              datePublished: isoDay(post.date),
+              mainEntityOfPage: absolute(`${base}/${post.slug}`),
+              ...(post.photo && { image: absolute(`/media/${post.photo.id}`) }),
+              author: { "@id": organizationId },
+              publisher: { "@id": organizationId },
+            }}
+          />
           <Container>
             <div
               data-reveal

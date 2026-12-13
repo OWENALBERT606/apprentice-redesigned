@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: "About us | APPRENTICE",
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About APPRENTICE", description, url: "/about" },
+  openGraph: { title: "About APPRENTICE", description, url: "/about", images: ["/opengraph-image"] },
 };
 
 const goals = [

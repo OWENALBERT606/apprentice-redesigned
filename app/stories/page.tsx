@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Stories | APPRENTICE",
   description,
   alternates: { canonical: "/stories" },
-  openGraph: { title: "Stories", description, url: "/stories" },
+  openGraph: { title: "Stories", description, url: "/stories", images: ["/opengraph-image"] },
 };
 
 export const revalidate = 60;

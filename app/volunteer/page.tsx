@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Volunteer | APPRENTICE",
   description,
   alternates: { canonical: "/volunteer" },
-  openGraph: { title: "Volunteer with APPRENTICE", description, url: "/volunteer" },
+  openGraph: { title: "Volunteer with APPRENTICE", description, url: "/volunteer", images: ["/opengraph-image"] },
 };
 
 const steps = [

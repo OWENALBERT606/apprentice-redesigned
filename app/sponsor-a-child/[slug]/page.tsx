@@ -30,7 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: `Sponsor ${firstName} | APPRENTICE`,
     description: summary,
     alternates: { canonical: url },
-    openGraph: { title: `Sponsor ${firstName}`, description: summary, url },
+    openGraph: { title: `Sponsor ${firstName}`, description: summary, url, images: ["/opengraph-image"] },
   };
 }
 

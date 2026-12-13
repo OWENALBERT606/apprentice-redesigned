@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Contact us | APPRENTICE",
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact APPRENTICE", description, url: "/contact" },
+  openGraph: { title: "Contact APPRENTICE", description, url: "/contact", images: ["/opengraph-image"] },
 };
 
 const { emails, phone, whatsapp, address } = siteConfig.contact;

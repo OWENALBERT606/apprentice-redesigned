@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Gallery | APPRENTICE",
   description,
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Gallery", description, url: "/gallery" },
+  openGraph: { title: "Gallery", description, url: "/gallery", images: ["/opengraph-image"] },
 };
 
 /** The photos that came with the website. New ones are added in the dashboard. */

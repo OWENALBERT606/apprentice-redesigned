@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   title: "Work with us | APPRENTICE",
   description,
   alternates: { canonical: "/work-with-us" },
-  openGraph: { title: "Work with us", description, url: "/work-with-us" },
+  openGraph: { title: "Work with us", description, url: "/work-with-us", images: ["/opengraph-image"] },
 };
 
 export const revalidate = 60;
