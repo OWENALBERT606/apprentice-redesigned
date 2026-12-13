@@ -8,8 +8,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { Trash2 } from "lucide-react";
 import type { AdminState } from "@/app/admin/actions";
-import { inputClass } from "./styles";
+import {
+  Field,
+  FormError,
+  FormSuccess,
+  SubmitButton,
+} from "@/components/forms/controls";
+import { FileField } from "@/components/forms/file-field";
 
 /**
  * Sends the form without clearing it, so nothing typed is lost when the
@@ -46,7 +53,7 @@ export function AdminForm({
   return (
     <form
       ref={form}
-      className="space-y-5"
+      className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         if (question && !window.confirm(question)) return;
@@ -56,34 +63,16 @@ export function AdminForm({
     >
       {children}
       {state.errors.length > 0 && !pending && (
-        <ul
-          role="alert"
-          className="rounded-lg bg-red-50 px-4 py-3 font-medium text-red-800"
-        >
+        <FormError>
           {state.errors.map((error) => (
-            <li key={error}>{error}</li>
+            <p key={error}>{error}</p>
           ))}
-        </ul>
+        </FormError>
       )}
-      {state.done && !pending && (
-        <p
-          role="status"
-          className="whitespace-pre-line break-words rounded-lg bg-green-50 px-4 py-3 font-medium text-green-900"
-        >
-          {state.done}
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={pending}
-        className={`rounded-lg font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:opacity-60 ${
-          quiet
-            ? "bg-brand-mist px-4 py-2 hover:text-brand-blue"
-            : "bg-brand-blue px-6 py-3 text-white hover:bg-brand-deep"
-        }`}
-      >
-        {pending ? busy : submit}
-      </button>
+      {state.done && !pending && <FormSuccess>{state.done}</FormSuccess>}
+      <SubmitButton pending={pending} busy={busy} quiet={quiet}>
+        {submit}
+      </SubmitButton>
     </form>
   );
 }
@@ -102,8 +91,9 @@ export function ConfirmButton({
       onClick={(e) => {
         if (!window.confirm(question)) e.preventDefault();
       }}
-      className="rounded-lg px-3 py-2 font-semibold text-red-700 hover:bg-red-50"
+      className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
     >
+      <Trash2 aria-hidden className="size-4" />
       {children}
     </button>
   );
@@ -146,59 +136,52 @@ export function PhotoField({
   const [problem, setProblem] = useState("");
 
   return (
-    <div className="space-y-5">
-      <div>
-        <label htmlFor="photo" className="font-medium">
-          Photo
-        </label>
+    <div className="space-y-6">
+      <FileField
+        name="photo"
+        label="Photo"
+        hint="JPG, PNG or WebP. It is resized for you."
+        accept="image/jpeg,image/png,image/webp"
+        error={problem}
+        onChange={async (e) => {
+          const input = e.currentTarget;
+          const chosen = input.files?.[0];
+          setProblem("");
+          if (!chosen) return setPreview(current);
+          try {
+            const small = await shrink(chosen);
+            const transfer = new DataTransfer();
+            transfer.items.add(small.file);
+            input.files = transfer.files;
+            setSize({ width: small.width, height: small.height });
+            setPreview(URL.createObjectURL(small.file));
+          } catch {
+            input.value = "";
+            setPreview(current);
+            setProblem("That file couldn't be read. Choose a JPG, PNG or WebP picture.");
+          }
+        }}
+      >
         {preview && (
           // A local preview, so next/image has nothing to optimize.
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={preview}
             alt=""
-            className="mt-2 max-h-64 rounded-lg object-contain"
+            className="mt-3 max-h-64 rounded-xl bg-brand-mist object-contain"
           />
         )}
-        <input
-          id="photo"
-          name="photo"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          className="mt-2 block w-full rounded-lg border border-[#75879f] bg-white text-brand-slate file:mr-4 file:cursor-pointer file:border-0 file:bg-brand-mist file:px-4 file:py-2.5 file:font-semibold file:text-brand-navy"
-          onChange={async (e) => {
-            const input = e.currentTarget;
-            const chosen = input.files?.[0];
-            setProblem("");
-            if (!chosen) return setPreview(current);
-            try {
-              const small = await shrink(chosen);
-              const transfer = new DataTransfer();
-              transfer.items.add(small.file);
-              input.files = transfer.files;
-              setSize({ width: small.width, height: small.height });
-              setPreview(URL.createObjectURL(small.file));
-            } catch {
-              input.value = "";
-              setPreview(current);
-              setProblem("That file couldn't be read. Choose a JPG, PNG or WebP picture.");
-            }
-          }}
-        />
-        {problem && <p className="mt-1.5 font-medium text-red-700">{problem}</p>}
-        <input type="hidden" name="photoWidth" value={size.width} />
-        <input type="hidden" name="photoHeight" value={size.height} />
-      </div>
-      <div>
-        <label htmlFor="alt" className="font-medium">
-          What the photo shows
-        </label>
-        <p className="text-brand-slate">
-          Read aloud to people who can&apos;t see it, e.g. &ldquo;Children
-          reading in a classroom&rdquo;.
-        </p>
-        <input id="alt" name="alt" defaultValue={alt} maxLength={200} required className={inputClass} />
-      </div>
+      </FileField>
+      <input type="hidden" name="photoWidth" value={size.width} />
+      <input type="hidden" name="photoHeight" value={size.height} />
+      <Field
+        name="alt"
+        label="What the photo shows"
+        hint="Read aloud to people who can't see it, e.g. “Children reading in a classroom”."
+        defaultValue={alt}
+        maxLength={200}
+        required
+      />
     </div>
   );
 }

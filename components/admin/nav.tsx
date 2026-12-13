@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Baby,
   BookHeart,
+  HeartHandshake,
   Briefcase,
   HandCoins,
   Images,
@@ -21,6 +23,8 @@ const links = [
   { href: "/admin/stories", label: "Stories", icon: BookHeart },
   { href: "/admin/opportunities", label: "Jobs and tenders", icon: Briefcase },
   { href: "/admin/applications", label: "Applications", icon: Users },
+  { href: "/admin/children", label: "Children", icon: Baby },
+  { href: "/admin/sponsorships", label: "Sponsorships", icon: HeartHandshake },
   { href: "/admin/donations", label: "Donations", icon: HandCoins },
   { href: "/admin/messages", label: "Messages", icon: Inbox },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
@@ -39,7 +43,10 @@ export function AdminNav({
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Dashboard" className="-mx-1 overflow-x-auto px-1 lg:overflow-visible">
+    <nav
+      aria-label="Dashboard"
+      className="overflow-x-auto [scrollbar-width:none] lg:overflow-visible [&::-webkit-scrollbar]:hidden"
+    >
       <ul className="flex gap-1.5 lg:flex-col">
         {links.filter((link) => owner || !link.ownerOnly).map(({ href, label, icon: Icon }) => {
           const active =
@@ -49,7 +56,7 @@ export function AdminNav({
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-3 whitespace-nowrap rounded-lg px-3.5 py-2.5 font-medium transition-colors ${
+                className={`flex items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-2.5 font-medium transition-colors lg:py-2 ${
                   active
                     ? "bg-brand-blue text-white"
                     : "text-white/85 hover:bg-white/10 hover:text-white"

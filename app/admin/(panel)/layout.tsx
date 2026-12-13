@@ -12,16 +12,17 @@ const link =
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   const admin = await requireAdmin();
-  const [applications, messages, donations] = await Promise.all([
+  const [applications, messages, donations, offers] = await Promise.all([
     db.application.count({ where: { status: "NEW" } }),
     db.message.count({ where: { read: false } }),
     db.donation.count({ where: { status: "PLEDGED" } }),
+    db.sponsorshipOffer.count({ where: { status: "NEW" } }),
   ]);
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_minmax(0,1fr)]">
-      <header className="bg-brand-navy px-5 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:px-4 lg:py-6">
-        <div className="flex items-center justify-between gap-4 lg:mb-8 lg:px-2">
+      <header className="bg-brand-navy px-5 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:px-4 lg:py-5">
+        <div className="flex items-center justify-between gap-4 lg:mb-5 lg:px-2">
           <Brand />
           <form action={signOut} className="lg:hidden">
             <button className={link}>
@@ -30,13 +31,14 @@ export default async function PanelLayout({ children }: { children: ReactNode })
             </button>
           </form>
         </div>
-        <div className="mt-4 lg:mt-0 lg:flex-1 lg:overflow-y-auto">
+        <div className="mt-4 lg:-mx-1 lg:mt-0 lg:flex-1 lg:overflow-y-auto lg:overflow-x-hidden lg:px-1 lg:[scrollbar-color:rgba(255,255,255,0.28)_transparent] lg:[scrollbar-width:thin]">
           <AdminNav
             owner={admin.owner}
             waiting={{
               "/admin/applications": applications,
               "/admin/messages": messages,
               "/admin/donations": donations,
+              "/admin/sponsorships": offers,
             }}
           />
         </div>

@@ -2,14 +2,20 @@
 
 import { useSearchParams } from "next/navigation";
 import { useActionState, type ReactNode } from "react";
+import { Mail, Phone, User } from "lucide-react";
 import { sendMessage, type FormState } from "@/app/actions";
+import {
+  Field,
+  FormError,
+  SubmitButton,
+  SuccessCard,
+  fieldGrid,
+  formCard,
+} from "@/components/forms/controls";
 import { contactTopics } from "./content";
 import { bringIntoView } from "./motion";
 
-type FieldName = "name" | "email" | "phone" | "message";
-
-const field =
-  "mt-2 block w-full rounded-lg border-[#75879f] bg-white px-4 py-3 text-brand-navy focus:border-brand-blue focus:ring-brand-blue";
+const topics = Object.fromEntries(contactTopics.map((t) => [t.value, t.label]));
 
 export function ContactForm({
   children,
@@ -34,122 +40,83 @@ export function ContactForm({
     { status: "idle" }
   );
 
-  if (state.status === "sent") {
+  if (state.status === "sent")
     return (
-      <div ref={bringIntoView} role="status" className={`rounded-[20px] p-8 sm:p-10 ${className}`}>
-        <p className="text-2xl font-semibold">Message sent</p>
-        <p className="mt-2 text-brand-slate">
-          Thank you for writing to us. We&apos;ll reply to the email address you
-          gave.
-        </p>
-      </div>
+      <SuccessCard ref={bringIntoView} title="Message sent" className={className}>
+        Thank you for writing to us. We&apos;ll reply to the email address you
+        gave.
+      </SuccessCard>
     );
-  }
 
-  const error = (name: FieldName) => {
-    const text = state.errors?.[name]?.[0];
-    return text ? (
-      <p
-        id={`${name}-error`}
-        className="mt-1.5 text-sm font-medium text-red-700"
-      >
-        {text}
-      </p>
-    ) : null;
-  };
-  const props = (name: FieldName) => ({
-    id: name,
-    name,
-    defaultValue: state.values?.[name],
-    className: field,
-    ...(state.errors?.[name] && {
-      "aria-invalid": true,
-      "aria-describedby": `${name}-error`,
-    }),
-  });
+  const error = (name: string) => state.errors?.[name]?.[0];
 
   return (
-    <form
-      action={action}
-      noValidate
-      className={`rounded-[20px] p-6 sm:p-10 ${className}`}
-    >
+    <form action={action} noValidate className={`${formCard} ${className}`}>
       {children}
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="font-medium">
-            Your name
-          </label>
-          <input autoComplete="name" {...props("name")} />
-          {error("name")}
-        </div>
-        <div>
-          <label htmlFor="email" className="font-medium">
-            Email
-          </label>
-          <input type="email" autoComplete="email" {...props("email")} />
-          {error("email")}
-        </div>
-      </div>
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="phone" className="font-medium">
-            Phone (optional)
-          </label>
-          <input type="tel" autoComplete="tel" {...props("phone")} />
-          {error("phone")}
-        </div>
-        <div>
-          <label htmlFor="topic" className="font-medium">
-            What is this about?
-          </label>
-          {/* Remount when a "Donate" or "Volunteer" link changes the topic. */}
-          <select
-            key={`${topic}-${state.values?.topic}`}
-            id="topic"
-            name="topic"
-            defaultValue={state.values?.topic ?? topic}
-            className={field}
-          >
-            {contactTopics.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <div className="mt-5">
-        <label htmlFor="message" className="font-medium">
-          Message
-        </label>
+      <div className={fieldGrid}>
+        <Field
+          name="name"
+          label="Your name"
+          icon={User}
+          autoComplete="name"
+          placeholder="Full name"
+          defaultValue={state.values?.name}
+          error={error("name")}
+        />
+        <Field
+          name="email"
+          label="Email"
+          type="email"
+          icon={Mail}
+          autoComplete="email"
+          placeholder="you@example.com"
+          defaultValue={state.values?.email}
+          error={error("email")}
+        />
+        <Field
+          name="phone"
+          label="Phone (optional)"
+          type="tel"
+          icon={Phone}
+          autoComplete="tel"
+          placeholder="+211 …"
+          defaultValue={state.values?.phone}
+          error={error("phone")}
+        />
+        {/* Remounts when a "Donate" or "Volunteer" link changes the topic. */}
+        <Field
+          key={`${topic}-${state.values?.topic}`}
+          name="topic"
+          label="What is this about?"
+          options={topics}
+          defaultValue={state.values?.topic ?? topic}
+        />
         {/* Remounts when a program is picked, to show the new text. */}
-        <textarea
+        <Field
           key={program?.slug}
+          className="sm:col-span-2"
+          name="message"
+          label="Message"
           rows={5}
-          {...props("message")}
+          placeholder="How can we help?"
           defaultValue={
             state.values?.message ??
             (program && `I'd like to support: ${program.title}.\n`)
           }
+          error={error("message")}
         />
-        {error("message")}
       </div>
       <div className="hidden" aria-hidden>
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {state.message && (
-        <p role="alert" className="mt-5 font-medium text-red-700">
-          {state.message}
-        </p>
+        <div className="mt-6">
+          <FormError>{state.message}</FormError>
+        </div>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="mt-6 rounded-lg bg-brand-blue px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:opacity-60"
-      >
-        {pending ? "Sending…" : "Send message"}
-      </button>
+      <div className="mt-8">
+        <SubmitButton pending={pending}>Send message</SubmitButton>
+      </div>
     </form>
   );
 }

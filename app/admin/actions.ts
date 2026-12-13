@@ -79,10 +79,12 @@ async function readPhoto(formData: FormData) {
   return { data, type, width: Math.round(width), height: Math.round(height) };
 }
 
-/** Removes a picture once no post uses it and it isn't in the gallery. */
+/** Removes a picture once nothing uses it and it isn't in the gallery. */
 const dropUnused = (id: string | null | undefined) =>
   id &&
-  db.photo.deleteMany({ where: { id, inGallery: false, posts: { none: {} } } });
+  db.photo.deleteMany({
+    where: { id, inGallery: false, posts: { none: {} }, children: { none: {} } },
+  });
 
 /* ---------- Campaigns and stories ---------- */
 
@@ -335,4 +337,119 @@ export async function removeGalleryPhoto(formData: FormData) {
   await db.photo.update({ where: { id }, data: { inGallery: false } });
   await dropUnused(id);
   refreshSite();
+}
+
+/* ---------- Sponsor a child ---------- */
+
+const childSchema = z.object({
+  firstName: z
+    .string()
+    .trim()
+    .min(1, "Enter the child's first name.")
+    .max(40, "Use the first name only.")
+    .refine((name) => !/\s/.test(name), "Use the first name only, without a surname."),
+  birthYear: z.coerce
+    .number({ message: "Enter the year of birth." })
+    .int("Enter the year of birth.")
+    .min(new Date().getUTCFullYear() - 18, "Sponsorship is for children under 18.")
+    .max(new Date().getUTCFullYear(), "Check the year of birth."),
+  area: z.string().trim().min(2, "Enter a general area, such as a town or county.").max(80),
+  summary,
+  story: body,
+  support: optionalText(200),
+  alt: z.string().max(200, "Shorten the photo description."),
+});
+
+export async function saveChild(
+  _previous: AdminState,
+  formData: FormData
+): Promise<AdminState> {
+  await requireAdmin();
+  const id = get(formData, "id");
+  const parsed = childSchema.safeParse(
+    Object.fromEntries(
+      Object.keys(childSchema.shape).map((key) => [key, get(formData, key)])
+    )
+  );
+  if (!parsed.success) return problems(parsed.error);
+  if (formData.get("consent") !== "on")
+    return { errors: ["Confirm that a parent or guardian has agreed."] };
+
+  const photo = await readPhoto(formData);
+  if (photo && "error" in photo) return { errors: [photo.error!] };
+  const existing = id ? await db.child.findUnique({ where: { id } }) : null;
+  if (id && !existing) return { errors: ["This was deleted by someone else."] };
+  if (!photo && !existing?.photoId) return { errors: ["Add a photo."] };
+
+  const { alt, ...fields } = parsed.data;
+  if (!alt) return { errors: ["Describe what the photo shows."] };
+  const oldPhoto = existing?.photoId;
+  await db.$transaction(async (tx) => {
+    const photoId = photo
+      ? (await tx.photo.create({ data: { ...photo, alt } })).id
+      : oldPhoto!;
+    if (!photo) await tx.photo.update({ where: { id: photoId }, data: { alt } });
+    const data = {
+      ...fields,
+      photoId,
+      published: formData.get("published") === "on",
+      sponsored: formData.get("sponsored") === "on",
+    };
+    if (existing) await tx.child.update({ where: { id }, data });
+    else
+      await tx.child.create({
+        data: {
+          ...data,
+          slug: await freeSlug(fields.firstName, (slug) =>
+            tx.child.findUnique({ where: { slug }, select: { id: true } })
+          ),
+        },
+      });
+  });
+  if (photo) await dropUnused(oldPhoto);
+
+  refreshSite();
+  redirect("/admin/children?saved=1");
+}
+
+export async function deleteChild(formData: FormData) {
+  await requireAdmin();
+  const child = await db.child.delete({ where: { id: get(formData, "id") } });
+  await dropUnused(child.photoId);
+  refreshSite();
+  redirect("/admin/children");
+}
+
+export async function updateOffer(
+  _previous: AdminState,
+  formData: FormData
+): Promise<AdminState> {
+  await requireAdmin();
+  const parsed = z
+    .object({
+      status: z.enum(["NEW", "CONTACTED", "CONFIRMED", "DECLINED"]),
+      notes: z.string().max(5000, "Shorten the notes."),
+    })
+    .safeParse({ status: get(formData, "status"), notes: get(formData, "notes") });
+  if (!parsed.success) return problems(parsed.error);
+
+  const offer = await db.sponsorshipOffer.update({
+    where: { id: get(formData, "id") },
+    data: { status: parsed.data.status, notes: parsed.data.notes || null },
+  });
+  // A confirmed sponsor means the child no longer needs one.
+  if (parsed.data.status === "CONFIRMED" && offer.childId) {
+    await db.child.update({
+      where: { id: offer.childId },
+      data: { sponsored: true },
+    });
+    refreshSite();
+  }
+  redirect("/admin/sponsorships?saved=1");
+}
+
+export async function deleteOffer(formData: FormData) {
+  await requireAdmin();
+  await db.sponsorshipOffer.delete({ where: { id: get(formData, "id") } });
+  redirect("/admin/sponsorships");
 }

@@ -18,6 +18,24 @@ export const applicationStatuses = {
   DECLINED: "Declined",
 } as const;
 
+export const offerStatuses = {
+  NEW: "New",
+  CONTACTED: "Contacted",
+  CONFIRMED: "Sponsoring",
+  DECLINED: "Not going ahead",
+} as const;
+
+export const frequencies = {
+  monthly: "Every month",
+  yearly: "Once a year",
+  once: "A single gift",
+  unsure: "Not sure yet",
+} as const;
+
+/** "Age 9". Approximate, since only the year of birth is kept. */
+export const ageFrom = (birthYear: number) =>
+  `Age ${new Date().getUTCFullYear() - birthYear}`;
+
 export const donationStatuses = {
   PLEDGED: "Pledged",
   RECEIVED: "Received",

@@ -3,16 +3,13 @@ const colors = require("tailwindcss/colors");
 const {
   default: flattenColorPalette,
 } = require("tailwindcss/lib/util/flattenColorPalette");
-import { withUt } from "uploadthing/tw";
-
-export default withUt({
+export default {
   darkMode: ["class"],
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
     "./src/**/*.{ts,tsx}",
-    "./node_modules/react-tailwindcss-select/dist/index.esm.js",
   ],
   prefix: "",
   theme: {
@@ -127,7 +124,7 @@ export default withUt({
     addVariablesForColors,
     require("@tailwindcss/forms"),
   ],
-});
+};
 
 function addVariablesForColors({ addBase, theme }: any) {
   let allColors = flattenColorPalette(theme("colors"));

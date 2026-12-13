@@ -1,13 +1,20 @@
 "use client";
 
 import { useActionState, type ReactNode } from "react";
+import { Banknote, Building2, Mail, MapPin, Phone, User } from "lucide-react";
 import { sendApplication, type FormState } from "@/app/actions";
+import {
+  Field,
+  FormError,
+  SubmitButton,
+  SuccessCard,
+  fieldGrid,
+  formCard,
+} from "@/components/forms/controls";
+import { FileField } from "@/components/forms/file-field";
 import { bringIntoView } from "./motion";
 
 type Kind = "FUNDING" | "VOLUNTEER" | "OPPORTUNITY";
-
-const input =
-  "mt-2 block w-full rounded-lg border-[#75879f] bg-white px-4 py-3 text-brand-navy focus:border-brand-blue focus:ring-brand-blue";
 
 const wording = {
   FUNDING: {
@@ -52,119 +59,65 @@ export function ApplicationForm({
 
   if (state.status === "sent")
     return (
-      <div ref={bringIntoView} role="status" className="rounded-[20px] bg-white p-8 sm:p-10">
-        <p className="text-2xl font-semibold">Application sent</p>
-        <p className="mt-2 text-brand-slate">
-          Thank you. We&apos;ll read it and reply to the email address you gave.
-        </p>
-      </div>
+      <SuccessCard ref={bringIntoView} title="Application sent">
+        Thank you. We&apos;ll read it and reply to the email address you gave.
+      </SuccessCard>
     );
 
-  const props = (name: string) => ({
-    id: name,
-    name,
-    defaultValue: state.values?.[name],
-    ...check(name),
-  });
-  const check = (name: string) =>
-    state.errors?.[name] && {
-      "aria-invalid": true,
-      "aria-describedby": `${name}-error`,
-    };
-  const field = (name: string, label: string, control: ReactNode) => (
-    <div>
-      <label htmlFor={name} className="font-medium">
-        {label}
-      </label>
-      {control}
-      {state.errors?.[name] && (
-        <p
-          id={`${name}-error`}
-          className="mt-1.5 text-sm font-medium text-red-700"
-        >
-          {state.errors[name]?.[0]}
-        </p>
-      )}
-    </div>
-  );
+  const error = (name: string) => state.errors?.[name]?.[0];
+  const kept = (name: string) => state.values?.[name];
 
   return (
-    <form
-      action={action}
-      noValidate
-      className="rounded-[20px] bg-white p-6 sm:p-10"
-    >
+    <form action={action} noValidate className={`${formCard} bg-white`}>
       {children}
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="opportunity" value={opportunity} />
-      <div className="grid gap-5 sm:grid-cols-2">
-        {field("name", "Your name", <input autoComplete="name" className={input} {...props("name")} />)}
-        {field("email", "Email", <input type="email" autoComplete="email" className={input} {...props("email")} />)}
-        {field("phone", "Phone (optional)", <input type="tel" autoComplete="tel" className={input} {...props("phone")} />)}
-        {field("location", "Where you are (optional)", <input className={input} {...props("location")} />)}
-        {kind !== "VOLUNTEER" &&
-          field(
-            "organization",
-            "Organization (optional)",
-            <input autoComplete="organization" className={input} {...props("organization")} />
-          )}
-        {kind === "FUNDING" &&
-          field(
-            "amount",
-            "Amount needed (optional)",
-            <input placeholder="For example, USD 2,000" className={input} {...props("amount")} />
-          )}
-      </div>
-      <div className="mt-5">
-        {field(
-          "message",
-          text.message,
-          <>
-            <p className="mt-1 text-brand-slate">{text.hint}</p>
-            {/* Remounts when the starting text changes, to show it. */}
-            <textarea
-              key={starter}
-              rows={6}
-              className={input}
-              {...props("message")}
-              defaultValue={state.values?.message ?? starter}
-            />
-          </>
+      <div className={fieldGrid}>
+        <Field name="name" label="Your name" icon={User} autoComplete="name" placeholder="Full name" defaultValue={kept("name")} error={error("name")} />
+        <Field name="email" label="Email" type="email" icon={Mail} autoComplete="email" placeholder="you@example.com" defaultValue={kept("email")} error={error("email")} />
+        <Field name="phone" label="Phone (optional)" type="tel" icon={Phone} autoComplete="tel" placeholder="+211 …" defaultValue={kept("phone")} error={error("phone")} />
+        <Field name="location" label="Where you are (optional)" icon={MapPin} placeholder="Town or country" defaultValue={kept("location")} error={error("location")} />
+        {kind !== "VOLUNTEER" && (
+          <Field name="organization" label="Organization (optional)" icon={Building2} autoComplete="organization" defaultValue={kept("organization")} error={error("organization")} />
         )}
-      </div>
-      <div className="mt-5">
-        {field(
-          "file",
-          text.file,
-          <>
-            <p className="mt-1 text-brand-slate">PDF or Word, up to 3 MB.</p>
-            <input
-              id="file"
-              name="file"
-              type="file"
-              accept=".pdf,.doc,.docx"
-              className="mt-2 block w-full rounded-lg border border-[#75879f] bg-white text-brand-slate file:mr-4 file:cursor-pointer file:border-0 file:bg-brand-mist file:px-4 file:py-3 file:font-semibold file:text-brand-navy"
-              {...check("file")}
-            />
-          </>
+        {kind === "FUNDING" && (
+          <Field name="amount" label="Amount needed (optional)" icon={Banknote} placeholder="For example, USD 2,000" defaultValue={kept("amount")} error={error("amount")} />
         )}
+        {/* Remounts when the starting text changes, to show it. */}
+        <Field
+          key={starter}
+          className="sm:col-span-2"
+          name="message"
+          label={text.message}
+          hint={text.hint}
+          rows={6}
+          defaultValue={kept("message") ?? starter}
+          error={error("message")}
+        />
+        <div className="sm:col-span-2">
+          <FileField
+            name="file"
+            label={text.file}
+            hint="PDF or Word, up to 3 MB"
+            accept=".pdf,.doc,.docx"
+            error={error("file")}
+          />
+        </div>
       </div>
       <div className="hidden" aria-hidden>
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {state.status === "error" && (
-        <p role="alert" className="mt-5 font-medium text-red-700">
-          {state.message ?? "Please check the fields marked above."} If you
-          attached a file, choose it again.
-        </p>
+        <div className="mt-6">
+          <FormError>
+            {state.message ?? "Please check the fields marked above."} If you
+            attached a file, choose it again.
+          </FormError>
+        </div>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="mt-6 rounded-lg bg-brand-blue px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:opacity-60"
-      >
-        {pending ? "Sending…" : text.button}
-      </button>
+      <div className="mt-8">
+        <SubmitButton pending={pending}>{text.button}</SubmitButton>
+      </div>
     </form>
   );
 }

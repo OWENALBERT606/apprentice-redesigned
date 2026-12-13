@@ -1,3 +1,4 @@
+import { Lock, Mail, User } from "lucide-react";
 import { AdminForm } from "@/components/admin/form";
 import { Field, NewPasswordFields, PageTitle, Panel } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -13,11 +14,12 @@ export default async function AccountPage() {
         <Panel>
           <h2 className="mb-5 text-xl font-semibold">Your details</h2>
           <AdminForm action={saveDetails} submit="Save details">
-            <Field name="name" label="Name" value={admin.name} required maxLength={100} />
+            <Field name="name" label="Name" icon={User} value={admin.name} required maxLength={100} />
             <Field
               name="email"
               label="Email"
               hint="You sign in with this address."
+              icon={Mail}
               type="email"
               value={admin.email}
               required
@@ -30,6 +32,7 @@ export default async function AccountPage() {
             <Field
               name="currentPassword"
               label="Current password"
+              icon={Lock}
               type="password"
               autoComplete="current-password"
               required

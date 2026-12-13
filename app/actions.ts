@@ -3,7 +3,8 @@
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { contactTopics } from "@/components/site/content";
-import { getOpportunity, hasDatabase } from "@/lib/content";
+import { getChild, getOpportunity, hasDatabase } from "@/lib/content";
+import { frequencies } from "@/lib/labels";
 import { deliver } from "@/lib/deliver";
 import { tooMany } from "@/lib/limit";
 import { db } from "@/prisma/db";
@@ -208,4 +209,70 @@ export async function sendApplication(
   return delivered
     ? { status: "sent" }
     : notSent(values, "Your application wasn't sent. Please try again in a little while.");
+}
+
+const offerSchema = z.object({
+  child: z.string().max(200),
+  name,
+  email,
+  phone,
+  location: short,
+  frequency: z.enum(Object.keys(frequencies) as [keyof typeof frequencies], {
+    message: "Choose how you'd like to give.",
+  }),
+  message: z.string().trim().max(3000, "Shorten your message."),
+});
+
+export async function offerSponsorship(
+  _previous: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const values = read(formData, Object.keys(offerSchema.shape));
+  if (formData.get("website")) return { status: "sent" };
+
+  const parsed = offerSchema.safeParse(values);
+  if (!parsed.success)
+    return { status: "error", errors: parsed.error.flatten().fieldErrors, values };
+
+  const child = await getChild(parsed.data.child).catch(() => null);
+  if (!child) return notSent(values, "This child's page has been taken down.");
+  if (child.sponsored)
+    return notSent(values, `${child.firstName} already has a sponsor. Thank you for wanting to help.`);
+  if (await sendingTooOften())
+    return notSent(values, "You've sent several offers. Please try again in an hour.");
+
+  const { name, email, phone, location, frequency, message } = parsed.data;
+  const delivered = await deliver(
+    () =>
+      db.sponsorshipOffer.create({
+        data: {
+          childId: child.id,
+          childName: child.firstName,
+          name,
+          email,
+          phone: phone || null,
+          location: location || null,
+          frequency: frequencies[frequency],
+          message: message || null,
+        },
+      }),
+    {
+      subject: `Offer to sponsor ${child.firstName} (${name})`,
+      replyTo: email,
+      text: [
+        `Offer to sponsor ${child.firstName}\n`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        phone && `Phone: ${phone}`,
+        location && `Location: ${location}`,
+        `Giving: ${frequencies[frequency]}`,
+        message && `\n${message}`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    }
+  );
+  return delivered
+    ? { status: "sent" }
+    : notSent(values, "Your offer wasn't sent. Please try again in a little while.");
 }

@@ -20,6 +20,7 @@ const columns = [
     title: "Get involved",
     links: [
       { href: contactHref("donate"), label: "Donate" },
+      { href: "/sponsor-a-child", label: "Sponsor a child" },
       { href: contactHref("volunteer"), label: "Volunteer" },
       { href: "/work-with-us#apply", label: "Apply for funding" },
       { href: "/work-with-us#open", label: "Jobs and tenders" },

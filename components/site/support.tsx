@@ -164,7 +164,7 @@ export function Support() {
             </a>
           )}
           <form
-            className="flex gap-2 border-t border-brand-navy/10 p-3"
+            className="m-3 flex items-center gap-2 rounded-full border-[1.5px] border-[#7a8ba3] bg-white p-1.5 pl-5 transition-[border-color,box-shadow] focus-within:border-brand-blue focus-within:ring-4 focus-within:ring-brand-blue/20 motion-reduce:transition-none"
             onSubmit={(e) => {
               e.preventDefault();
               const input = e.currentTarget.elements.namedItem(
@@ -182,12 +182,12 @@ export function Support() {
               maxLength={300}
               // The person has just asked for the chat, so typing can start.
               autoFocus
-              className="min-w-0 flex-1 rounded-lg border-[#75879f] px-3.5 py-2.5 focus:border-brand-blue focus:ring-brand-blue"
+              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-base placeholder:text-[#66758d] focus:border-0 focus:outline-none focus:ring-0"
             />
             <button
               type="submit"
               aria-label="Send"
-              className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand-blue text-white transition-colors hover:bg-brand-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-blue text-white transition-colors hover:bg-brand-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               <SendHorizontal aria-hidden className="size-5" />
             </button>

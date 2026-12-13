@@ -97,6 +97,43 @@ export const getOpportunity = (slug: string) =>
     null
   );
 
+const childFields = {
+  id: true,
+  slug: true,
+  firstName: true,
+  birthYear: true,
+  area: true,
+  summary: true,
+  story: true,
+  support: true,
+  sponsored: true,
+  photo: { select: { id: true, alt: true } },
+} satisfies Prisma.ChildSelect;
+
+export type PublicChild = Prisma.ChildGetPayload<{ select: typeof childFields }>;
+
+/** Children still waiting for a sponsor come first. */
+export const getChildren = () =>
+  read<PublicChild[]>(
+    () =>
+      db.child.findMany({
+        where: { published: true },
+        orderBy: [{ sponsored: "asc" }, { createdAt: "desc" }],
+        select: childFields,
+      }),
+    []
+  );
+
+export const getChild = (slug: string) =>
+  read<PublicChild | null>(
+    () =>
+      db.child.findFirst({
+        where: { slug, published: true },
+        select: childFields,
+      }),
+    null
+  );
+
 export const getGalleryPhotos = () =>
   read(
     () =>

@@ -1,3 +1,4 @@
+import { Mail, User } from "lucide-react";
 import { AdminForm, ConfirmButton } from "@/components/admin/form";
 import { Field, PageTitle, Panel, Status } from "@/components/admin/ui";
 import { requireOwner } from "@/lib/auth";
@@ -70,8 +71,8 @@ export default async function TeamPage() {
         <Panel>
           <h2 className="mb-5 text-xl font-semibold">Add someone</h2>
           <AdminForm action={addAdmin} submit="Create account" clearWhenDone>
-            <Field name="name" label="Name" required maxLength={100} />
-            <Field name="email" label="Email" type="email" required />
+            <Field name="name" label="Name" icon={User} required maxLength={100} />
+            <Field name="email" label="Email" type="email" icon={Mail} required />
             <Field
               name="role"
               label="Access"

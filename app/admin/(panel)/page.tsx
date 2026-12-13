@@ -7,7 +7,7 @@ import { db } from "@/prisma/db";
 
 export default async function OverviewPage() {
   await requireAdmin();
-  const [campaigns, stories, open, newApplications, unread, pledged, received, recent] =
+  const [campaigns, stories, open, newApplications, unread, pledged, received, recent, offers, waiting] =
     await Promise.all([
       db.post.count({ where: { kind: "CAMPAIGN", published: true } }),
       db.post.count({ where: { kind: "STORY", published: true } }),
@@ -31,12 +31,16 @@ export default async function OverviewPage() {
         take: 5,
         select: { id: true, name: true, subject: true, createdAt: true },
       }),
+      db.sponsorshipOffer.count({ where: { status: "NEW" } }),
+      db.child.count({ where: { published: true, sponsored: false } }),
     ]);
 
   const cards = [
     { href: "/admin/applications", label: "New applications", value: newApplications },
     { href: "/admin/messages", label: "Unread messages", value: unread },
     { href: "/admin/donations", label: "Pledges to follow up", value: pledged },
+    { href: "/admin/sponsorships", label: "New sponsorship offers", value: offers },
+    { href: "/admin/children", label: "Children waiting for a sponsor", value: waiting },
     { href: "/admin/opportunities", label: "Open jobs and tenders", value: open },
     { href: "/admin/campaigns", label: "Live campaigns", value: campaigns },
     { href: "/admin/stories", label: "Live stories", value: stories },
@@ -50,7 +54,7 @@ export default async function OverviewPage() {
           <LinkButton href="/admin/opportunities/new">New job or tender</LinkButton>
         </div>
       </PageTitle>
-      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {cards.map((card) => (
           <li key={card.href}>
             <Link

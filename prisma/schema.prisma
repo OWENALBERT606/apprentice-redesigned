@@ -43,6 +43,7 @@ model Photo {
   inGallery Boolean  @default(false)
   createdAt DateTime @default(now())
   posts     Post[]
+  children  Child[]
 
   @@index([inGallery, createdAt])
 }
@@ -145,6 +146,57 @@ model Message {
   createdAt DateTime @default(now())
 
   @@index([read, createdAt])
+}
+
+/// A child on the Sponsor a child page. Only a first name is kept.
+model Child {
+  id          String               @id @default(cuid())
+  slug        String               @unique
+  firstName   String
+  /// Age is worked out from this, so it stays right year after year.
+  birthYear   Int
+  /// A general area, never an exact place.
+  area        String
+  summary     String
+  story       String
+  /// What sponsorship pays for, e.g. "USD 30 a month covers school fees".
+  support     String?
+  sponsored   Boolean              @default(false)
+  published   Boolean              @default(false)
+  photo       Photo?               @relation(fields: [photoId], references: [id], onDelete: SetNull)
+  photoId     String?
+  offers      SponsorshipOffer[]
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@index([published, sponsored])
+}
+
+enum OfferStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  DECLINED
+}
+
+/// Someone offering to sponsor a child.
+model SponsorshipOffer {
+  id        String      @id @default(cuid())
+  child     Child?      @relation(fields: [childId], references: [id], onDelete: SetNull)
+  childId   String?
+  /// Kept so the offer still makes sense if the child is removed.
+  childName String
+  name      String
+  email     String
+  phone     String?
+  location  String?
+  frequency String
+  message   String?
+  status    OfferStatus @default(NEW)
+  notes     String?
+  createdAt DateTime    @default(now())
+
+  @@index([status, createdAt])
 }
 
 /// People who can sign in to the dashboard.

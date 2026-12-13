@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Lock, Mail } from "lucide-react";
 import { AdminForm } from "@/components/admin/form";
 import { SignedOutCard } from "@/components/admin/signed-out";
 import { Field } from "@/components/admin/ui";
@@ -14,10 +15,11 @@ export default async function LoginPage() {
       {hasDatabase() ? (
         <div className="mt-6">
           <AdminForm action={signIn} submit="Sign in" busy="Signing in…">
-            <Field name="email" label="Email" type="email" autoComplete="username" required />
+            <Field name="email" label="Email" type="email" icon={Mail} autoComplete="username" required />
             <Field
               name="password"
               label="Password"
+              icon={Lock}
               type="password"
               autoComplete="current-password"
               required

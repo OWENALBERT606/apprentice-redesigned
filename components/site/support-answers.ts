@@ -62,6 +62,13 @@ export const answers: Answer[] = [
     links: [{ href: "/about", label: "About us" }],
   },
   {
+    id: "sponsor",
+    label: "Can I sponsor a child?",
+    words: ["sponsor a", "sponsorship", "adopt", "orphan", "child sponsor"],
+    text: "Yes. Each child on our Sponsor a child page has a short story. Choose a child and tell us how you'd like to give, and we'll reply with the next steps.",
+    links: [{ href: "/sponsor-a-child", label: "Sponsor a child" }],
+  },
+  {
     id: "partner",
     label: "Can we partner with you?",
     words: ["partner", "collaborat", "company", "corporate"],
@@ -102,7 +109,7 @@ export const answers: Answer[] = [
 ];
 
 /** The questions offered when the chat opens. */
-export const starters = ["donate", "volunteer", "work", "funding", "programs", "contact"];
+export const starters = ["donate", "sponsor", "volunteer", "work", "funding", "programs", "contact"];
 
 const normal = (text: string) =>
   ` ${text.toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import type { ReactNode } from "react";
-import { inputClass } from "./styles";
+import { Field as FormField, Switch, type FieldProps } from "@/components/forms/controls";
 
 export function PageTitle({
   title,
@@ -79,53 +80,13 @@ export function Nothing({ children }: { children: ReactNode }) {
   return <Panel className="py-14 text-center text-lg text-brand-slate">{children}</Panel>;
 }
 
+/** The shared field, taking its starting text as `value`. */
 export function Field({
-  name,
-  label,
-  hint,
-  value = "",
-  type = "text",
-  rows,
-  required,
-  options,
-  maxLength,
-  autoComplete,
-}: {
-  name: string;
-  label: string;
-  hint?: ReactNode;
-  value?: string;
-  type?: string;
-  /** Makes it a text box of this many lines. */
-  rows?: number;
-  required?: boolean;
-  /** Makes it a choice. */
-  options?: Record<string, string>;
-  maxLength?: number;
-  autoComplete?: string;
-}) {
-  const props = { id: name, name, defaultValue: value, required, className: inputClass };
-  return (
-    <div>
-      <label htmlFor={name} className="font-medium">
-        {label}
-      </label>
-      {hint && <p className="text-brand-slate">{hint}</p>}
-      {options ? (
-        <select {...props}>
-          {Object.entries(options).map(([key, text]) => (
-            <option key={key} value={key}>
-              {text}
-            </option>
-          ))}
-        </select>
-      ) : rows ? (
-        <textarea {...props} rows={rows} maxLength={maxLength} />
-      ) : (
-        <input {...props} type={type} maxLength={maxLength} autoComplete={autoComplete} />
-      )}
-    </div>
-  );
+  value,
+  icon,
+  ...props
+}: Omit<FieldProps, "defaultValue"> & { value?: string }) {
+  return <FormField {...props} icon={icon} defaultValue={value} />;
 }
 
 export function NewPasswordFields() {
@@ -135,6 +96,7 @@ export function NewPasswordFields() {
         name="newPassword"
         label="New password"
         hint="12 characters or more. A few unrelated words work well."
+        icon={Lock}
         type="password"
         autoComplete="new-password"
         required
@@ -142,6 +104,7 @@ export function NewPasswordFields() {
       <Field
         name="repeatPassword"
         label="New password again"
+        icon={Lock}
         type="password"
         autoComplete="new-password"
         required
@@ -152,15 +115,12 @@ export function NewPasswordFields() {
 
 export function PublishBox({ published }: { published: boolean }) {
   return (
-    <label className="flex items-center gap-3 rounded-lg bg-brand-mist px-4 py-3 font-medium">
-      <input
-        type="checkbox"
-        name="published"
-        defaultChecked={published}
-        className="size-5 rounded border-[#75879f] text-brand-blue focus:ring-brand-blue"
-      />
-      Show this on the website
-    </label>
+    <Switch
+      name="published"
+      label="Show this on the website"
+      hint="Turn off to keep it as a draft."
+      defaultChecked={published}
+    />
   );
 }
 
