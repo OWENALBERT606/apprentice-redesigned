@@ -33,8 +33,8 @@ const linkStyle =
   "inline-block py-1.5 text-white/85 underline-offset-4 transition-colors hover:text-brand-sky hover:underline";
 
 export function SiteFooter() {
-  const { emails, phone, address } = siteConfig.contact;
-  const hasDetails = Boolean(emails.length || phone || address);
+  const { emails, phone, whatsapp, address } = siteConfig.contact;
+  const hasDetails = Boolean(emails.length || phone || whatsapp || address);
 
   return (
     <footer className="overflow-x-clip bg-brand-ink text-white">
