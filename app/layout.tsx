@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
 import "./globals.css";
 import { Support } from "@/components/site/support";
+import { Analytics } from "@/components/site/analytics";
 import { JsonLd } from "@/components/site/json-ld";
 import { siteConfig } from "@/config/site";
 import { organization, organizationId, siteUrl } from "@/lib/seo";
@@ -74,6 +75,7 @@ export default function RootLayout({
         <JsonLd data={siteMarkup} />
         {children}
         <Support />
+        <Analytics />
       </body>
     </html>
   );
