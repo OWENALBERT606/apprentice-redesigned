@@ -65,7 +65,7 @@ export default async function ApplicationPage({
           {item.fileName && (
             <a
               href={`/admin/applications/${item.id}/file`}
-              className="mt-6 inline-flex items-center gap-2.5 rounded-lg bg-brand-mist px-4 py-3 font-semibold hover:text-brand-blue"
+              className="mt-6 inline-flex rounded-lg glass px-4 py-3 font-semibold hover:text-brand-blue"
             >
               <Download aria-hidden className="size-5 shrink-0" />
               <span className="break-all">{item.fileName}</span>

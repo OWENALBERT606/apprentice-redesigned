@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function ProgramsPage() {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -32,7 +32,7 @@ export default function ProgramsPage() {
           image="/child-right.jpg"
           alt="Two girls smiling and holding a sign that says Hope"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container>
             <h2 className="sr-only">All programs</h2>
             <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
@@ -41,7 +41,7 @@ export default function ProgramsPage() {
                   key={program.slug}
                   data-reveal="pop"
                   style={{ "--i": index % 3 } as CSSProperties}
-                  className="group relative flex flex-col rounded-[20px] bg-white p-2.5 transition-shadow duration-300 focus-within:ring-2 focus-within:ring-brand-blue hover:shadow-[0_18px_40px_-18px_rgba(16,32,68,0.35)]"
+                  className="group relative flex flex-col rounded-[20px] glass p-2.5 transition-shadow duration-300 focus-within:ring-2 focus-within:ring-brand-blue hover:shadow-[0_18px_40px_-18px_rgba(16,32,68,0.35)]"
                 >
                   <div className="relative aspect-[11/8] overflow-clip rounded-[14px]">
                     <Image

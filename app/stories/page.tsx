@@ -25,7 +25,7 @@ export default async function StoriesPage() {
   const stories = await getPosts("STORY");
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -35,7 +35,7 @@ export default async function StoriesPage() {
           image="/photos/children-waving.jpg"
           alt="A group of boys smiling and waving outdoors"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container>
             {stories.length > 0 ? (
               <>

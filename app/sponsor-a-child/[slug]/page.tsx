@@ -43,7 +43,7 @@ export default async function ChildPage(props: Props) {
   ];
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -57,12 +57,12 @@ export default async function ChildPage(props: Props) {
           image="/photos/school-lunch.jpg"
           alt="Schoolchildren in uniform lining up with their plates"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
             <div className="self-start lg:sticky lg:top-24">
               <div
                 data-reveal="photo"
-                className="relative aspect-[4/5] overflow-clip rounded-[20px] bg-white"
+                className="relative aspect-[4/5] overflow-clip rounded-[20px] glass"
               >
                 {child.photo && (
                   <Image
@@ -75,7 +75,7 @@ export default async function ChildPage(props: Props) {
                   />
                 )}
               </div>
-              <ul data-reveal className="mt-5 space-y-3 rounded-[20px] bg-white p-6">
+              <ul data-reveal className="mt-5 space-y-3 rounded-[20px] glass p-6">
                 {facts.map((fact) => (
                   <li key={fact.text} className="flex gap-3 text-lg">
                     <fact.icon aria-hidden className="mt-1 size-5 shrink-0 text-brand-blue" />
@@ -85,7 +85,7 @@ export default async function ChildPage(props: Props) {
               </ul>
             </div>
             <div className="space-y-8">
-              <article data-reveal className="rounded-[20px] bg-white p-6 sm:p-10">
+              <article data-reveal className="rounded-[20px] glass p-6 sm:p-10">
                 <Heading>{`${child.firstName}'s story`}</Heading>
                 <p className="mb-6 mt-5 text-xl font-medium leading-relaxed">
                   {child.summary}
@@ -93,7 +93,7 @@ export default async function ChildPage(props: Props) {
                 <RichText text={child.story} />
               </article>
               {child.sponsored ? (
-                <div data-reveal className="rounded-[20px] bg-white p-6 sm:p-10">
+                <div data-reveal className="rounded-[20px] glass p-6 sm:p-10">
                   <p className="text-2xl font-semibold">
                     {child.firstName} already has a sponsor
                   </p>

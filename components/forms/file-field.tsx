@@ -88,7 +88,7 @@ export function FileField({
               ? "border-brand-blue bg-brand-mist"
               : chosen
                 ? "border-brand-blue bg-white"
-                : "border-[#7a8ba3] bg-brand-mist/60"
+                : "border-[#7a8ba3] bg-white/40"
           }`}
         >
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-brand-blue shadow-sm ring-1 ring-brand-navy/[0.06]">

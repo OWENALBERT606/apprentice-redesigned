@@ -6,7 +6,7 @@ import { Container, Heading, IconBadge, contactHref } from "./ui";
 /** The funding form on the Work with us page. */
 export function ApplySection() {
   return (
-    <section className="bg-brand-mist py-12 lg:py-16">
+    <section className="py-12 lg:py-16">
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
         <div className="self-start lg:sticky lg:top-28">
           <div data-reveal="left">
@@ -20,7 +20,7 @@ export function ApplySection() {
           <Link
             data-reveal="left"
             href={contactHref("volunteer")}
-            className="group mt-8 flex gap-5 rounded-[20px] bg-white p-5 transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue sm:p-6"
+            className="group mt-8 flex gap-5 rounded-[20px] glass p-5 transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue sm:p-6"
           >
             <IconBadge icon={HandHelping} />
             <span className="flex-1">

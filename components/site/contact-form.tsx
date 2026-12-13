@@ -19,7 +19,7 @@ const topics = Object.fromEntries(contactTopics.map((t) => [t.value, t.label]));
 
 export function ContactForm({
   children,
-  className = "bg-brand-mist",
+  className = "glass",
   defaultTopic = "other",
   programs = [],
 }: {

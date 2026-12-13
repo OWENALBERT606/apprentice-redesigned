@@ -15,7 +15,7 @@ export function SignedOutCard({
         <div className="mb-8 flex justify-center">
           <Brand />
         </div>
-        <div className="rounded-[20px] bg-white p-7 sm:p-9">
+        <div className="rounded-[20px] glass p-7 sm:p-9">
           <h1 className="text-2xl font-semibold">{title}</h1>
           {children}
         </div>

@@ -70,7 +70,7 @@ const order = (index: number) => ({ "--i": index }) as CSSProperties;
 
 export default function AboutPage() {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -84,7 +84,7 @@ export default function AboutPage() {
         />
 
         {/* Who we are */}
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div data-reveal="left">
               <Heading>We start with people, not projects</Heading>
@@ -155,7 +155,7 @@ export default function AboutPage() {
             <div
               data-reveal="right"
               style={order(1)}
-              className="rounded-[20px] bg-brand-mist p-8 sm:p-10"
+              className="rounded-[20px] glass p-8 sm:p-10"
             >
               <IconBadge icon={Eye} />
               <h2 className="mt-7 text-2xl font-semibold">Our vision</h2>
@@ -168,7 +168,7 @@ export default function AboutPage() {
         </section>
 
         {/* Goals */}
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container>
             <div data-reveal className="mx-auto max-w-2xl text-center">
               <Heading>Three goals behind everything we do</Heading>
@@ -179,7 +179,7 @@ export default function AboutPage() {
                   key={goal.title}
                   data-reveal="deal"
                   style={order(index)}
-                  className="rounded-[20px] bg-white p-2.5"
+                  className="rounded-[20px] glass p-2.5"
                 >
                   <div className="relative aspect-[4/3] overflow-clip rounded-[14px]">
                     <Image
@@ -217,7 +217,7 @@ export default function AboutPage() {
                     key={person.name}
                     data-reveal="pop"
                     style={order(index % 3)}
-                    className="rounded-[20px] bg-brand-mist p-2.5"
+                    className="rounded-[20px] glass p-2.5"
                   >
                     <div className="relative aspect-[11/10] overflow-clip rounded-[14px]">
                       <Image
@@ -228,7 +228,7 @@ export default function AboutPage() {
                         className="object-cover"
                       />
                     </div>
-                    <div className="mt-2.5 rounded-[14px] bg-white p-6">
+                    <div className="mt-2.5 rounded-[14px] glass p-6">
                       <h3 className="text-xl font-semibold">{person.name}</h3>
                       <p className="mt-1 text-brand-slate">{person.role}</p>
                     </div>
@@ -240,7 +240,7 @@ export default function AboutPage() {
         )}
 
         {/* What we do */}
-        <section className="relative overflow-clip bg-brand-mist py-12 lg:py-16">
+        <section className="relative overflow-clip py-12 lg:py-16">
           <Container className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
             <div data-reveal="left">
               <Heading>What we work on</Heading>
@@ -257,7 +257,7 @@ export default function AboutPage() {
                 <li key={item.slug} data-reveal="right" style={order(index % 2)}>
                   <Link
                     href={`/programs/${item.slug}`}
-                    className="flex h-full items-center gap-4 rounded-[20px] bg-white p-5 text-lg font-semibold leading-snug transition-colors hover:text-brand-blue"
+                    className="flex h-full items-center gap-4 rounded-[20px] glass p-5 text-lg font-semibold leading-snug transition-colors hover:text-brand-blue"
                   >
                     <IconBadge icon={item.icon} />
                     {item.title}

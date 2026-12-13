@@ -132,7 +132,7 @@ export default async function GalleryPage() {
   ];
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -142,7 +142,7 @@ export default async function GalleryPage() {
           image="/child-right.jpg"
           alt="Two girls smiling and holding a sign that says Hope"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container>
             <h2 className="sr-only">Photos</h2>
             <Gallery photos={photos} />

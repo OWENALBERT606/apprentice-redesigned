@@ -94,7 +94,7 @@ export function Support() {
         <section
           id="support-chat"
           aria-label="Help chat"
-          className="flex h-[min(560px,calc(100dvh-8.5rem))] w-[calc(100vw-2rem)] max-w-[380px] animate-in fade-in slide-in-from-bottom-4 flex-col overflow-hidden rounded-[20px] bg-white text-brand-navy shadow-[0_24px_60px_-16px_rgba(12,26,56,0.55)] duration-300 motion-reduce:animate-none"
+          className="flex h-[min(560px,calc(100dvh-8.5rem))] w-[calc(100vw-2rem)] max-w-[380px] animate-in fade-in slide-in-from-bottom-4 flex-col overflow-hidden rounded-[20px] glass text-brand-navy shadow-[0_24px_60px_-16px_rgba(12,26,56,0.55)] duration-300 motion-reduce:animate-none"
         >
           <header className="bg-brand-navy px-5 py-4 text-white">
             <h2 className="text-lg font-semibold">How can we help?</h2>
@@ -105,7 +105,7 @@ export function Support() {
             role="log"
             aria-label="Conversation"
             tabIndex={0}
-            className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-brand-mist p-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue"
+            className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue"
           >
             {entries.map((entry) => (
               <div
@@ -113,7 +113,7 @@ export function Support() {
                 className={`w-fit max-w-[88%] break-words rounded-2xl px-4 py-2.5 leading-relaxed ${
                   entry.from === "you"
                     ? "ml-auto bg-brand-blue text-white"
-                    : "bg-white"
+                    : "bg-white/80"
                 }`}
               >
                 <span className="sr-only">
@@ -143,7 +143,7 @@ export function Support() {
                     <button
                       type="button"
                       onClick={() => ask(answer.label, answer)}
-                      className="rounded-lg border border-brand-blue/50 bg-white px-3 py-1.5 text-left font-medium text-brand-deep transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+                      className="rounded-lg border border-brand-blue/50 bg-white/70 px-3 py-1.5 text-left font-medium text-brand-deep transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
                     >
                       {answer.label}
                     </button>

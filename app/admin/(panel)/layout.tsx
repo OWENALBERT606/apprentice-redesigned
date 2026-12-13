@@ -21,7 +21,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_minmax(0,1fr)]">
-      <header className="bg-brand-navy px-5 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:px-4 lg:py-5">
+      <header className="bg-brand-navy/80 px-5 py-4 text-white backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:px-4 lg:py-5">
         <div className="flex items-center justify-between gap-4 lg:mb-5 lg:px-2">
           <Brand />
           <form action={signOut} className="lg:hidden">

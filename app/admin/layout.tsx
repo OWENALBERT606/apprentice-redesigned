@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <div className="min-h-dvh bg-brand-mist text-brand-navy">{children}</div>;
+  return <div className="min-h-dvh text-brand-navy">{children}</div>;
 }

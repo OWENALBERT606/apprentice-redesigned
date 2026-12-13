@@ -28,7 +28,7 @@ export default async function GalleryAdminPage({
         {photos.length ? (
           <ul className="grid grid-cols-2 gap-4">
             {photos.map((photo) => (
-              <li key={photo.id} className="flex flex-col rounded-2xl bg-white p-2.5">
+              <li key={photo.id} className="flex flex-col rounded-2xl glass p-2.5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                   <Image
                     src={`/media/${photo.id}`}

@@ -54,7 +54,7 @@ export default async function WorkWithUsPage() {
     .filter((group) => group.items.length > 0);
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -91,7 +91,7 @@ export default async function WorkWithUsPage() {
                               key={item.slug}
                               data-reveal="pop"
                               style={{ "--i": index % 2 } as CSSProperties}
-                              className="group relative flex flex-col rounded-[20px] bg-brand-mist p-6 focus-within:ring-2 focus-within:ring-brand-blue sm:p-8"
+                              className="group relative flex flex-col rounded-[20px] glass p-6 focus-within:ring-2 focus-within:ring-brand-blue sm:p-8"
                             >
                               <h4 className="text-[1.375rem] font-semibold leading-snug">
                                 {item.title}
@@ -138,7 +138,7 @@ export default async function WorkWithUsPage() {
                 icon={Briefcase}
                 title="No open listings right now"
                 text="Jobs, tenders and other opportunities appear here when they open. You can still apply for funding or volunteer."
-                className="bg-brand-mist"
+                className="glass"
               >
                 <ArrowButton href="#apply">
                   Apply for funding

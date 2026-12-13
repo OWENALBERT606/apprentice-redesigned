@@ -50,7 +50,7 @@ export default async function ApplicationsPage({
             className={`rounded-lg px-4 py-2 font-medium ${
               filter.key === kind
                 ? "bg-brand-navy text-white"
-                : "bg-white hover:text-brand-blue"
+                : "glass hover:text-brand-blue"
             }`}
           >
             {filter.label}

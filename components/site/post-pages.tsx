@@ -58,7 +58,7 @@ export function EmptyState({
   title,
   text,
   children,
-  className = "bg-white",
+  className = "glass",
 }: {
   icon: LucideIcon;
   title: string;
@@ -98,7 +98,7 @@ export function PostArticle({
   children: ReactNode;
 }) {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -112,11 +112,11 @@ export function PostArticle({
           image={post.photo ? `/media/${post.photo.id}` : "/child-right.jpg"}
           alt={post.photo?.alt ?? ""}
         />
-        <article className="bg-brand-mist py-12 lg:py-16">
+        <article className="py-12 lg:py-16">
           <Container>
             <div
               data-reveal
-              className="mx-auto max-w-3xl rounded-[20px] bg-white p-6 sm:p-10 lg:p-12"
+              className="mx-auto max-w-3xl rounded-[20px] glass p-6 sm:p-10 lg:p-12"
             >
               <p className="flex items-center gap-2.5 text-brand-slate">
                 <CalendarDays aria-hidden className="size-5 text-brand-blue" />

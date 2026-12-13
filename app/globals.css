@@ -7,6 +7,50 @@ body {
 }
 
 @layer base {
+  /* A soft, fixed backdrop of light for the glass panels to blur. */
+  body {
+    background-color: #eaf3f9;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 8% 6%, rgba(84, 197, 228, 0.75), transparent 60%),
+      radial-gradient(50rem 38rem at 96% 22%, rgba(11, 115, 165, 0.45), transparent 60%),
+      radial-gradient(56rem 40rem at 30% 100%, rgba(130, 120, 235, 0.45), transparent 60%),
+      radial-gradient(40rem 30rem at 70% 70%, rgba(84, 197, 228, 0.4), transparent 60%), linear-gradient(180deg, #eef6fb, #dcebf5);
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 18px 40px -22px rgba(16, 32, 68, 0.35);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 28px 60px -20px rgba(12, 26, 56, 0.5);
+  }
+  /* Browsers without blur get a near-solid panel so text stays readable. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(255, 255, 255, 0.92); }
+  }
+}
+
+@layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;

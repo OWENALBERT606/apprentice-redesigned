@@ -15,7 +15,7 @@ import type { ReactNode, Ref } from "react";
  * focus ring is wide enough to follow with the keyboard.
  */
 export const controlClass = [
-  "peer block w-full rounded-xl border-[1.5px] border-[#7a8ba3] bg-white px-4 py-3 text-base leading-6 text-brand-navy",
+  "peer block w-full rounded-xl border-[1.5px] border-[#7a8ba3] bg-white/70 px-4 py-3 text-base leading-6 text-brand-navy",
   "transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none",
   "placeholder:text-[#66758d] hover:border-brand-slate",
   "focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-blue/20",
@@ -179,7 +179,7 @@ export function Switch({
   defaultChecked?: boolean;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-4 rounded-xl bg-brand-mist px-4 py-3.5">
+    <label className="flex cursor-pointer items-center gap-4 rounded-xl bg-white/50 px-4 py-3.5">
       <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
       <span
         aria-hidden
@@ -204,7 +204,7 @@ export function Checkbox({
   defaultChecked?: boolean;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3.5 rounded-xl bg-brand-mist px-4 py-3.5">
+    <label className="flex cursor-pointer items-start gap-3.5 rounded-xl bg-white/50 px-4 py-3.5">
       <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
       <span
         aria-hidden
@@ -237,7 +237,7 @@ export function SubmitButton({
       disabled={pending}
       className={`group inline-flex items-center justify-center gap-2.5 rounded-xl font-semibold transition-[background-color,box-shadow,transform] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue active:translate-y-px disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none ${
         quiet
-          ? "bg-brand-mist px-4 py-2 hover:text-brand-blue"
+          ? "bg-white/60 px-4 py-2 hover:text-brand-blue"
           : "w-full bg-brand-blue px-7 py-3.5 text-base text-white shadow-[0_12px_26px_-14px_rgba(11,115,165,0.9)] hover:bg-brand-deep hover:shadow-[0_14px_30px_-14px_rgba(9,95,137,1)] sm:w-auto"
       }`}
     >
@@ -291,7 +291,7 @@ export function FormSuccess({ children }: { children: ReactNode }) {
 export function SuccessCard({
   title,
   children,
-  className = "bg-white",
+  className = "glass",
   ref,
 }: {
   title: string;

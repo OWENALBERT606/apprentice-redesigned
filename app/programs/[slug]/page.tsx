@@ -76,7 +76,7 @@ export default async function ProgramPage(props: Props) {
   const program = await findProgram(props);
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -90,7 +90,7 @@ export default async function ProgramPage(props: Props) {
           image="/child-right.jpg"
           alt="Two girls smiling and holding a sign that says Hope"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid gap-12 lg:grid-cols-[340px_minmax(0,1fr)]">
             <article className="lg:col-start-2 lg:row-start-1">
               <div
@@ -167,7 +167,7 @@ export default async function ProgramPage(props: Props) {
                       <details
                         name="questions"
                         open={index === 0}
-                        className="faq group rounded-[20px] bg-white"
+                        className="faq group rounded-[20px] glass"
                       >
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[20px] p-5 text-lg font-semibold leading-snug focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue sm:px-7 [&::-webkit-details-marker]:hidden">
                           {item.question}
@@ -200,7 +200,7 @@ export default async function ProgramPage(props: Props) {
               <nav
                 aria-labelledby="explore-programs"
                 data-reveal="left"
-                className="overflow-hidden rounded-[20px] bg-white"
+                className="overflow-hidden rounded-[20px] glass"
               >
                 <h2
                   id="explore-programs"

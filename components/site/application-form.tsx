@@ -68,7 +68,7 @@ export function ApplicationForm({
   const kept = (name: string) => state.values?.[name];
 
   return (
-    <form action={action} noValidate className={`${formCard} bg-white`}>
+    <form action={action} noValidate className={`${formCard} glass`}>
       {children}
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="opportunity" value={opportunity} />

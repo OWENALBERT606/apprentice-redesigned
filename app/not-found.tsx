@@ -4,7 +4,7 @@ import { ArrowButton, Container, Heading } from "@/components/site/ui";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-brand-navy">
+    <div className="flex min-h-screen flex-col text-brand-navy">
       <SiteHeader />
       <main className="flex-1">
         <Container className="py-28">

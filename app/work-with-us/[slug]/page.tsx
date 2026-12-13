@@ -46,7 +46,7 @@ export default async function OpportunityPage(props: Props) {
   ].filter((fact) => fact.value);
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -60,11 +60,11 @@ export default async function OpportunityPage(props: Props) {
           image="/images/hero.webp"
           alt="A woman and a young girl looking at a tablet together"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
             <aside
               data-reveal="right"
-              className="self-start rounded-[20px] bg-white p-7 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1"
+              className="self-start rounded-[20px] glass p-7 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1"
             >
               <dl className="space-y-5">
                 {facts.map((fact) => (
@@ -92,7 +92,7 @@ export default async function OpportunityPage(props: Props) {
               </Link>
             </aside>
             <div className="space-y-8 lg:col-start-1 lg:row-start-1">
-              <article data-reveal="left" className="rounded-[20px] bg-white p-6 sm:p-10">
+              <article data-reveal="left" className="rounded-[20px] glass p-6 sm:p-10">
                 <p className="mb-6 text-xl font-medium leading-relaxed">
                   {item.summary}
                 </p>

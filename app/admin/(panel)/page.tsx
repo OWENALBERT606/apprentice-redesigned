@@ -59,7 +59,7 @@ export default async function OverviewPage() {
           <li key={card.href}>
             <Link
               href={card.href}
-              className="block h-full rounded-2xl bg-white p-5 transition-shadow hover:shadow-md sm:p-6"
+              className="block h-full rounded-2xl glass p-5 transition-shadow hover:shadow-md sm:p-6"
             >
               <span className="block text-4xl font-semibold tabular-nums text-brand-blue">
                 {card.value}

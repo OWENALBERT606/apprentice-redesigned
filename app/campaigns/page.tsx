@@ -25,7 +25,7 @@ export default async function CampaignsPage() {
   const campaigns = await getPosts("CAMPAIGN");
 
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -35,7 +35,7 @@ export default async function CampaignsPage() {
           image="/16192535022-min.jpg"
           alt="A group of schoolchildren in uniform, smiling and waving"
         />
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container>
             {campaigns.length > 0 ? (
               <>

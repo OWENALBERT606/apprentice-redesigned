@@ -54,12 +54,12 @@ export function Status({ tone, children }: { tone: keyof typeof tones; children:
 }
 
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white p-5 sm:p-7 ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl glass p-5 sm:p-7 ${className}`}>{children}</div>;
 }
 
 export function Table({ head, children }: { head: string[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-2xl bg-white">
+    <div className="overflow-x-auto rounded-2xl glass">
       <table className="w-full min-w-[640px] text-left">
         <thead>
           <tr className="border-b border-brand-navy/15 text-brand-slate">

@@ -27,7 +27,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     <header
       className={`top-0 z-50 border-b text-white transition-colors duration-300 ${
         overlay ? "fixed inset-x-0" : "sticky"
-      } ${clear ? "border-white/20" : "border-white/10 bg-brand-navy"}`}
+      } ${clear ? "border-white/20" : "border-white/15 bg-brand-navy/75 backdrop-blur-xl backdrop-saturate-150"}`}
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
       <Container className="flex h-20 items-center justify-between gap-6">
@@ -74,7 +74,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-0 top-full animate-in fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none border-t border-white/10 bg-brand-ink max-h-[calc(100dvh-5rem)] overflow-y-auto pb-6 shadow-xl xl:hidden"
+          className="absolute inset-x-0 top-full animate-in fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none border-t border-white/10 bg-brand-ink/90 backdrop-blur-xl max-h-[calc(100dvh-5rem)] overflow-y-auto pb-6 shadow-xl xl:hidden"
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}

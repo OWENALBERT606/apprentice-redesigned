@@ -35,7 +35,7 @@ const steps = [
 
 export default function VolunteerPage() {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>

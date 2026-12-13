@@ -54,7 +54,7 @@ const ways = [
 /** Choosing a way to help adds it to the form, through ?help= in the address. */
 export function VolunteerSection() {
   return (
-    <section className="bg-brand-mist py-12 lg:py-16">
+    <section className="py-12 lg:py-16">
       <Container className="grid gap-12 lg:grid-cols-2 lg:gap-14">
         <div>
           <div data-reveal="left">
@@ -73,7 +73,7 @@ export function VolunteerSection() {
               >
                 <Link
                   href={`/volunteer?help=${way.key}#apply`}
-                  className="group flex gap-5 rounded-[20px] bg-white p-5 transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
+                  className="group flex gap-5 rounded-[20px] glass p-5 transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
                 >
                   <IconBadge icon={way.icon} />
                   <span className="flex-1">

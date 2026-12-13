@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Contact APPRENTICE", description, url: "/contact" },
 };
 
-const { emails, phone, address } = siteConfig.contact;
+const { emails, phone, whatsapp, address } = siteConfig.contact;
 
 /** Only the details filled in under `contact` in config/site.ts are shown. */
 const details = [
@@ -29,6 +29,12 @@ const details = [
     label: "Call us",
     values: phone ? [phone] : [],
     href: (value: string) => `tel:${value.replace(/\s/g, "")}`,
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp us",
+    values: whatsapp ? [whatsapp] : [],
+    href: (value: string) => `https://wa.me/${value.replace(/\D/g, "")}`,
   },
   {
     icon: Mail,
@@ -48,7 +54,7 @@ const mapUrl = `https://www.google.com/maps?${new URLSearchParams({
 
 export default function ContactPage() {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -59,7 +65,7 @@ export default function ContactPage() {
           alt="Two girls smiling and holding a sign that says Hope"
         />
 
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid gap-12 lg:grid-cols-2 lg:gap-14">
             <div className="flex flex-col">
               <div data-reveal="left">
@@ -125,7 +131,7 @@ export default function ContactPage() {
             {/* "Donate" and "Volunteer" links land here with a topic chosen. */}
             <div id="contact" data-reveal="right" className="scroll-mt-6">
               <Suspense>
-                <ContactForm className="h-full bg-white">
+                <ContactForm className="glass h-full">
                   <Heading>Get in touch</Heading>
                   <p className="mb-7 mt-4 text-lg leading-relaxed text-brand-slate">
                     Fill in the form and your message goes straight to our team.
@@ -147,7 +153,7 @@ export default function ContactPage() {
             </div>
             <div
               data-reveal="photo"
-              className="mt-9 h-[380px] overflow-clip rounded-[20px] bg-brand-mist lg:h-[500px]"
+              className="mt-9 h-[380px] overflow-clip rounded-[20px] glass lg:h-[500px]"
             >
               <iframe
                 src={mapUrl}

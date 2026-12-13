@@ -127,7 +127,7 @@ const facts = [
 
 export default function HomePage() {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -158,7 +158,7 @@ export default function HomePage() {
         </section>
 
         {/* About */}
-        <section id="about" className="bg-brand-mist py-12 lg:py-16">
+        <section id="about" className="py-12 lg:py-16">
           <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
             <div className="relative pb-14 pl-10 sm:pl-20">
               <div data-reveal="photo" className="relative aspect-[5/6] overflow-clip rounded-[20px]">
@@ -195,7 +195,7 @@ export default function HomePage() {
                 drink.
               </p>
               <div className="mt-9 grid gap-5 sm:grid-cols-2">
-                <div className="rounded-[20px] bg-white p-7">
+                <div className="rounded-[20px] glass p-7">
                   <IconBadge icon={Target} />
                   <h3 className="mt-7 text-xl font-semibold">Our mission</h3>
                   <p className="mt-2 leading-relaxed text-brand-slate">
@@ -203,7 +203,7 @@ export default function HomePage() {
                     equity and care for the environment.
                   </p>
                 </div>
-                <div className="rounded-[20px] bg-white p-7">
+                <div className="rounded-[20px] glass p-7">
                   <IconBadge icon={Eye} />
                   <h3 className="mt-7 text-xl font-semibold">Our vision</h3>
                   <p className="mt-2 leading-relaxed text-brand-slate">
@@ -235,7 +235,7 @@ export default function HomePage() {
                   key={program.slug}
                   data-reveal
                   style={{ "--i": index } as CSSProperties}
-                  className="flex flex-col rounded-[20px] bg-brand-mist p-8"
+                  className="flex flex-col rounded-[20px] glass p-8"
                 >
                   <IconBadge icon={program.icon} />
                   <h3 className="mt-9 text-[1.375rem] font-semibold leading-snug">
@@ -265,7 +265,7 @@ export default function HomePage() {
         </section>
 
         {/* How we work */}
-        <section id="how-we-work" className="bg-brand-mist py-12 lg:py-16">
+        <section id="how-we-work" className="py-12 lg:py-16">
           <Container>
             <div data-reveal className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
               <div>
@@ -288,7 +288,7 @@ export default function HomePage() {
                   className="parallax object-cover"
                 />
               </div>
-              <ul className="divide-y divide-brand-navy/10 rounded-[20px] bg-white">
+              <ul className="divide-y divide-brand-navy/10 rounded-[20px] glass">
                 {principles.map((item, index) => (
                   <li
                     key={item.title}
@@ -331,7 +331,7 @@ export default function HomePage() {
                 >
                   <Link
                     href={contactHref(way.topic)}
-                    className="group flex h-full flex-col rounded-[20px] bg-brand-mist p-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                    className="group flex h-full flex-col rounded-[20px] glass p-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                   >
                     <div className="relative aspect-[11/10] overflow-clip rounded-[14px]">
                       <Image
@@ -342,7 +342,7 @@ export default function HomePage() {
                         className="parallax object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none"
                       />
                     </div>
-                    <div className="mt-2.5 flex flex-1 items-center justify-between gap-4 rounded-[14px] bg-white p-6">
+                    <div className="mt-2.5 flex flex-1 items-center justify-between gap-4 rounded-[14px] glass p-6">
                       <div>
                         <h3 className="text-xl font-semibold">{way.title}</h3>
                         <p className="mt-1 text-brand-slate">{way.text}</p>
@@ -359,7 +359,7 @@ export default function HomePage() {
         </section>
 
         {/* Initiatives */}
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div data-reveal="photo" className="relative aspect-[8/7] overflow-clip rounded-[20px]">
               <Image

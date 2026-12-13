@@ -40,7 +40,7 @@ const steps = [
 
 export default function DonatePage() {
   return (
-    <div className="overflow-x-clip bg-white text-brand-navy">
+    <div className="overflow-x-clip text-brand-navy">
       <ScrollReveal />
       <SiteHeader overlay />
       <main>
@@ -52,7 +52,7 @@ export default function DonatePage() {
         />
 
         {/* What to support, beside the form it fills in */}
-        <section className="bg-brand-mist py-12 lg:py-16">
+        <section className="py-12 lg:py-16">
           <Container className="grid gap-12 lg:grid-cols-2 lg:gap-14">
             <div>
               <div data-reveal="left">
@@ -71,7 +71,7 @@ export default function DonatePage() {
                   >
                     <Link
                       href={`/donate?program=${program.slug}#contact`}
-                      className="group flex items-center gap-4 rounded-[20px] bg-white p-4 text-lg font-semibold leading-snug transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue sm:pr-6"
+                      className="group flex items-center gap-4 rounded-[20px] glass p-4 text-lg font-semibold leading-snug transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue sm:pr-6"
                     >
                       <IconBadge icon={program.icon} />
                       {program.title}
@@ -101,7 +101,7 @@ export default function DonatePage() {
               <div data-reveal="right" className="lg:sticky lg:top-24">
                 <Suspense>
                   <ContactForm
-                    className="bg-white"
+                    className="glass"
                     defaultTopic="donate"
                     programs={programs.map(({ slug, title }) => ({ slug, title }))}
                   >
@@ -130,7 +130,7 @@ export default function DonatePage() {
                     key={method.name}
                     data-reveal="pop"
                     style={{ "--i": index % 3 } as CSSProperties}
-                    className="w-full rounded-[20px] bg-brand-mist p-8 md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                    className="w-full rounded-[20px] glass p-8 md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
                   >
                     <h3 className="text-xl font-semibold">{method.name}</h3>
                     {method.details.map((line) => (
