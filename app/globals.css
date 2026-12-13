@@ -9,8 +9,9 @@ body {
 @layer base {
   /* A soft, fixed backdrop of light for the glass panels to blur. */
   body {
-    background-color: #eaf3f9;
+    background-color: #ffffff;
   }
+  /* A hint of colour, and the logo's petals faded into the page, so the glass has something to catch. */
   body::before {
     content: "";
     position: fixed;
@@ -18,22 +19,35 @@ body {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60rem 40rem at 8% 6%, rgba(84, 197, 228, 0.75), transparent 60%),
-      radial-gradient(50rem 38rem at 96% 22%, rgba(11, 115, 165, 0.45), transparent 60%),
-      radial-gradient(56rem 40rem at 30% 100%, rgba(130, 120, 235, 0.45), transparent 60%),
-      radial-gradient(40rem 30rem at 70% 70%, rgba(84, 197, 228, 0.4), transparent 60%), linear-gradient(180deg, #eef6fb, #dcebf5);
+      radial-gradient(46rem 30rem at 6% 8%, rgba(84, 197, 228, 0.14), transparent 62%),
+      radial-gradient(40rem 30rem at 98% 30%, rgba(11, 115, 165, 0.09), transparent 62%),
+      radial-gradient(44rem 30rem at 40% 100%, rgba(130, 120, 235, 0.1), transparent 62%),
+      #ffffff;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.14;
+    filter: grayscale(0.4);
+    background:
+      url("/logo.png") no-repeat right -140px top 110px / min(620px, 62vw),
+      url("/logo.png") no-repeat left -170px bottom -90px / min(520px, 54vw);
   }
 }
 
 @layer components {
   .glass {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(244, 250, 254, 0.6));
     -webkit-backdrop-filter: blur(18px) saturate(170%);
     backdrop-filter: blur(18px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(16, 32, 68, 0.09);
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 18px 40px -22px rgba(16, 32, 68, 0.35);
+      0 1px 0 #fff inset,
+      0 1px 2px rgba(16, 32, 68, 0.04),
+      0 20px 44px -24px rgba(16, 60, 110, 0.3);
   }
   .glass-strong {
     background: rgba(255, 255, 255, 0.82);
