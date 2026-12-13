@@ -38,7 +38,11 @@ model Photo {
   type      String
   width     Int
   height    Int
-  data      Bytes
+  /// Pictures stored here (used until UploadThing is set up, and for older uploads).
+  data      Bytes?
+  /// Pictures stored on UploadThing: the public address and the key used to delete it.
+  url       String?
+  key       String?
   /// Shown on the Gallery page.
   inGallery Boolean  @default(false)
   createdAt DateTime @default(now())

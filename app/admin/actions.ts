@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { deleteStored, storePicture } from "@/lib/storage";
 import { db } from "@/prisma/db";
 
 export type AdminState = {
@@ -79,12 +80,26 @@ async function readPhoto(formData: FormData) {
   return { data, type, width: Math.round(width), height: Math.round(height) };
 }
 
+/** Sends a chosen picture to storage. Returns an `error` message instead of throwing. */
+async function upload(photo: NonNullable<Awaited<ReturnType<typeof readPhoto>>> & { data: Uint8Array<ArrayBuffer> }) {
+  try {
+    return await storePicture(photo);
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "The picture could not be saved." };
+  }
+}
+
 /** Removes a picture once nothing uses it and it isn't in the gallery. */
-const dropUnused = (id: string | null | undefined) =>
-  id &&
-  db.photo.deleteMany({
+async function dropUnused(id: string | null | undefined) {
+  if (!id) return;
+  const photo = await db.photo.findFirst({
     where: { id, inGallery: false, posts: { none: {} }, children: { none: {} } },
+    select: { key: true },
   });
+  if (!photo) return;
+  await db.photo.deleteMany({ where: { id } });
+  if (photo.key) await deleteStored([photo.key]);
+}
 
 /* ---------- Campaigns and stories ---------- */
 
@@ -123,11 +138,13 @@ export async function savePost(
   if (!alt) return { errors: ["Describe what the photo shows."] };
 
   const oldPhoto = existing?.photoId;
+  const stored = photo ? await upload(photo as Parameters<typeof upload>[0]) : null;
+  if (stored && "error" in stored) return { errors: [stored.error] };
   await db.$transaction(async (tx) => {
-    const photoId = photo
-      ? (await tx.photo.create({ data: { ...photo, alt } })).id
+    const photoId = stored
+      ? (await tx.photo.create({ data: { ...stored, alt } })).id
       : oldPhoto!;
-    if (!photo) await tx.photo.update({ where: { id: photoId }, data: { alt } });
+    if (!stored) await tx.photo.update({ where: { id: photoId }, data: { alt } });
 
     const data = {
       ...fields,
@@ -326,7 +343,9 @@ export async function addGalleryPhoto(
   if (!photo) return { errors: ["Choose a photo."] };
   if ("error" in photo) return { errors: [photo.error!] };
   if (!alt) return { errors: ["Describe what the photo shows."] };
-  await db.photo.create({ data: { ...photo, alt, inGallery: true } });
+  const stored = await upload(photo as Parameters<typeof upload>[0]);
+  if ("error" in stored) return { errors: [stored.error] };
+  await db.photo.create({ data: { ...stored, alt, inGallery: true } });
   refreshSite();
   redirect("/admin/gallery?saved=1");
 }
@@ -384,11 +403,13 @@ export async function saveChild(
   const { alt, ...fields } = parsed.data;
   if (!alt) return { errors: ["Describe what the photo shows."] };
   const oldPhoto = existing?.photoId;
+  const stored = photo ? await upload(photo as Parameters<typeof upload>[0]) : null;
+  if (stored && "error" in stored) return { errors: [stored.error] };
   await db.$transaction(async (tx) => {
-    const photoId = photo
-      ? (await tx.photo.create({ data: { ...photo, alt } })).id
+    const photoId = stored
+      ? (await tx.photo.create({ data: { ...stored, alt } })).id
       : oldPhoto!;
-    if (!photo) await tx.photo.update({ where: { id: photoId }, data: { alt } });
+    if (!stored) await tx.photo.update({ where: { id: photoId }, data: { alt } });
     const data = {
       ...fields,
       photoId,

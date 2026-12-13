@@ -20,6 +20,7 @@
     "react-icons": "^5.7.0",
     "resend": "^6.44.0",
     "tailwindcss-animate": "^1.0.7",
+    "uploadthing": "^7.7.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -35,7 +36,9 @@
   "packageManager": "pnpm@9.15.9",
   "pnpm": {
     "overrides": {
-      "next>postcss": "^8.5.35"
+      "next>postcss": "^8.5.35",
+      "effect": "^3.22.1",
+      "@effect/platform": "^0.97.1"
     }
   }
 }
