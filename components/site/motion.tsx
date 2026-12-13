@@ -46,6 +46,10 @@ export function ScrollReveal() {
   return null;
 }
 
+/** Use as a ref, for a short message that replaces a long form. */
+export const bringIntoView = (el: HTMLElement | null) =>
+  el?.scrollIntoView({ block: "center" });
+
 /** Counts up to the number in `value`, e.g. "2.8 million" or "39%". */
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);

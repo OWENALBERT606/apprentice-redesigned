@@ -163,11 +163,11 @@ export default function HomePage() {
             <div className="relative pb-14 pl-10 sm:pl-20">
               <div data-reveal="photo" className="relative aspect-[5/6] overflow-clip rounded-[20px]">
                 <Image
-                  src="/161925420616-min.jpg"
-                  alt="A young boy looking out from a doorway"
+                  src="/photos/children-drawing.jpg"
+                  alt="Children around a table drawing with colored pencils"
                   fill
                   sizes="(min-width: 1024px) 520px, 90vw"
-                  className="parallax object-cover object-[66%_50%]"
+                  className="parallax object-cover object-[45%_50%]"
                 />
               </div>
               <div
@@ -281,11 +281,11 @@ export default function HomePage() {
             <div className="mt-9 grid gap-6 lg:grid-cols-2">
               <div data-reveal="photo" className="relative aspect-[4/3] overflow-clip rounded-[20px] lg:aspect-auto">
                 <Image
-                  src="/cg-5.jpg"
-                  alt="Children sitting together while corn roasts over a fire"
+                  src="/photos/joyful-crowd.jpg"
+                  alt="A large crowd of children laughing and cheering at the camera"
                   fill
                   sizes="(min-width: 1024px) 900px, 92vw"
-                  className="parallax object-cover object-[60%_50%]"
+                  className="parallax object-cover"
                 />
               </div>
               <ul className="divide-y divide-brand-navy/10 rounded-[20px] bg-white">

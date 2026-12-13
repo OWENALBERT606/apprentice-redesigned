@@ -39,13 +39,13 @@ export const programs: Program[] = [
     summary:
       "School supplies, tutoring and scholarship opportunities for children who need them most.",
     photo: {
-      src: "/16192535022-min.jpg",
-      alt: "A group of schoolchildren in uniform, smiling and waving",
+      src: "/photos/children-drawing.jpg",
+      alt: "Children around a table drawing with colored pencils",
     },
     secondPhoto: {
-      src: "/16192539057-min.jpg",
-      alt: "Two boys leaning out of a wooden window",
-      focus: "48% 50%",
+      src: "/photos/school-lunch.jpg",
+      alt: "Schoolchildren in uniform lining up with their plates",
+      focus: "50% 62%",
     },
     intro: [
       "A place in school changes what a child can do next. For many families, the cost of supplies and fees keeps that place out of reach.",

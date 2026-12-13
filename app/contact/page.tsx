@@ -75,8 +75,8 @@ export default function ContactPage() {
                 className="relative mt-8 flex min-h-[360px] flex-1 flex-col justify-end overflow-clip rounded-[20px] bg-brand-navy text-white"
               >
                 <Image
-                  src="/A5C3C0E0-8D7E-4F95-B1F9-6B402D1512CA.jpeg"
-                  alt="A crowd of children smiling up at the camera"
+                  src="/photos/joyful-crowd.jpg"
+                  alt="A large crowd of children laughing and cheering at the camera"
                   fill
                   sizes="(min-width: 1024px) 900px, 170vw"
                   className="parallax object-cover"

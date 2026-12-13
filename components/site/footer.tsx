@@ -10,6 +10,9 @@ const columns = [
     links: [
       { href: "/about", label: "About us" },
       { href: "/programs", label: "Programs" },
+      { href: "/campaigns", label: "Campaigns" },
+      { href: "/stories", label: "Stories" },
+      { href: "/gallery", label: "Gallery" },
       { href: "/#how-we-work", label: "How we work" },
     ],
   },
@@ -18,6 +21,8 @@ const columns = [
     links: [
       { href: contactHref("donate"), label: "Donate" },
       { href: contactHref("volunteer"), label: "Volunteer" },
+      { href: "/work-with-us#apply", label: "Apply for funding" },
+      { href: "/work-with-us#open", label: "Jobs and tenders" },
       { href: contactHref("partner"), label: "Partner with us" },
     ],
   },
@@ -87,7 +92,22 @@ export function SiteFooter() {
         </div>
 
         <div className="flex items-center justify-between gap-6 border-t border-white/15 py-5 text-sm text-white/70">
-          <p>© {new Date().getFullYear()} APPRENTICE. All rights reserved.</p>
+          <div className="flex flex-1 flex-col gap-x-8 gap-y-1.5 md:flex-row md:justify-between">
+            <p>
+              © {new Date().getFullYear()} APPRENTICE. All rights reserved.
+            </p>
+            <p>
+              Powered by{" "}
+              <a
+                href="https://maripatechagency.com"
+                target="_blank"
+                rel="noopener"
+                className="whitespace-nowrap font-semibold text-white underline-offset-4 hover:text-brand-sky hover:underline"
+              >
+                MARIPA TECH AGENCY
+              </a>
+            </p>
+          </div>
           <a
             href="#top"
             className="group inline-flex shrink-0 items-center gap-3 font-medium text-white hover:text-brand-sky"

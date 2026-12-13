@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
 import "./globals.css";
+import { Support } from "@/components/site/support";
 import { siteConfig } from "@/config/site";
 const inter = Rethink_Sans({ subsets: ["latin"], display: "swap" });
 
@@ -97,6 +98,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         {children}
+        <Support />
       </body>
     </html>
   );

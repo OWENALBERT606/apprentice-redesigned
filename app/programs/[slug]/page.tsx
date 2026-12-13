@@ -67,8 +67,8 @@ const questions = [
   {
     question: "How can I donate?",
     answer:
-      "Write to us and name the program you'd like to support. We'll reply with the ways you can give.",
-    link: { topic: "donate", label: "Ask about donating" },
+      "Choose the program you'd like to support on our Donate page and send us a message. We'll reply with the ways you can give.",
+    link: { topic: "donate", label: "Go to the Donate page" },
   },
 ];
 

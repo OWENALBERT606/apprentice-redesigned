@@ -2,8 +2,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { useActionState, type ReactNode } from "react";
-import { sendMessage, type ContactState } from "@/app/actions";
+import { sendMessage, type FormState } from "@/app/actions";
 import { contactTopics } from "./content";
+import { bringIntoView } from "./motion";
 
 type FieldName = "name" | "email" | "phone" | "message";
 
@@ -13,22 +14,29 @@ const field =
 export function ContactForm({
   children,
   className = "bg-brand-mist",
+  defaultTopic = "other",
+  programs = [],
 }: {
   /** Heading shown above the fields. */
   children?: ReactNode;
   className?: string;
+  defaultTopic?: string;
+  /** Programs that a ?program= link may add to the message. */
+  programs?: { slug: string; title: string }[];
 }) {
-  const requested = useSearchParams().get("topic");
+  const search = useSearchParams();
   const topic =
-    contactTopics.find((t) => t.value === requested)?.value ?? "other";
-  const [state, action, pending] = useActionState<ContactState, FormData>(
+    contactTopics.find((t) => t.value === search.get("topic"))?.value ??
+    defaultTopic;
+  const program = programs.find((p) => p.slug === search.get("program"));
+  const [state, action, pending] = useActionState<FormState, FormData>(
     sendMessage,
     { status: "idle" }
   );
 
   if (state.status === "sent") {
     return (
-      <div role="status" className={`rounded-[20px] p-8 sm:p-10 ${className}`}>
+      <div ref={bringIntoView} role="status" className={`rounded-[20px] p-8 sm:p-10 ${className}`}>
         <p className="text-2xl font-semibold">Message sent</p>
         <p className="mt-2 text-brand-slate">
           Thank you for writing to us. We&apos;ll reply to the email address you
@@ -115,7 +123,16 @@ export function ContactForm({
         <label htmlFor="message" className="font-medium">
           Message
         </label>
-        <textarea rows={5} {...props("message")} />
+        {/* Remounts when a program is picked, to show the new text. */}
+        <textarea
+          key={program?.slug}
+          rows={5}
+          {...props("message")}
+          defaultValue={
+            state.values?.message ??
+            (program && `I'd like to support: ${program.title}.\n`)
+          }
+        />
         {error("message")}
       </div>
       <div className="hidden" aria-hidden>

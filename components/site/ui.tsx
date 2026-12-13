@@ -3,8 +3,14 @@ import Link from "next/link";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 
-/** Links to the contact form with the matching subject already selected. */
-export const contactHref = (topic: string) => `/contact?topic=${topic}#contact`;
+/** Where to send someone who wants to do this. Donating and volunteering have
+    forms of their own; the rest open the contact form with the subject set. */
+export const contactHref = (topic: string) =>
+  topic === "donate"
+    ? "/donate"
+    : topic === "volunteer"
+      ? "/volunteer"
+      : `/contact?topic=${topic}#contact`;
 
 type Props = { children: ReactNode; className?: string };
 

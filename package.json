@@ -2,14 +2,13 @@
   "name": "next-admin",
   "version": "0.1.0",
   "private": true,
-  "prisma": {
-    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
-  },
   "scripts": {
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
     "lint": "next lint",
+    "admin": "node --env-file=.env scripts/admin.mjs",
+    "db:migrate": "prisma migrate deploy",
     "postinstall": "prisma generate"
   },
   "dependencies": {

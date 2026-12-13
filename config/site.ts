@@ -9,6 +9,8 @@ export const siteConfig = {
     contact: {
       emails: ["info@apprenticengo.org", "admin@apprenticengo.org"],
       phone: "",
+      // With country code, e.g. "+211 912 345 678". Turns on the WhatsApp button.
+      whatsapp: "",
       address: "",
     },
     links: {

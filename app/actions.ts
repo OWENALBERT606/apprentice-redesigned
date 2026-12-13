@@ -1,81 +1,211 @@
 "use server";
 
-import { Resend } from "resend";
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { contactTopics } from "@/components/site/content";
+import { getOpportunity, hasDatabase } from "@/lib/content";
+import { deliver } from "@/lib/deliver";
+import { tooMany } from "@/lib/limit";
+import { db } from "@/prisma/db";
 
-const schema = z.object({
-  name: z.string().trim().min(1, "Enter your name.").max(100),
-  email: z.string().trim().email("Enter an email address we can reply to."),
-  phone: z.string().trim().max(40, "Enter a shorter phone number."),
+export type FormState = {
+  status: "idle" | "sent" | "error";
+  message?: string;
+  errors?: Record<string, string[] | undefined>;
+  values?: Record<string, string>;
+};
+
+const name = z.string().trim().min(1, "Enter your name.").max(100);
+const email = z
+  .string()
+  .trim()
+  .email("Enter an email address we can reply to.")
+  .max(200);
+const phone = z.string().trim().max(40, "Enter a shorter phone number.");
+const short = z.string().trim().max(200, "Use 200 characters or fewer.");
+
+const read = (formData: FormData, keys: string[]) =>
+  Object.fromEntries(
+    keys.map((key) => {
+      const value = formData.get(key);
+      return [key, typeof value === "string" ? value : ""];
+    })
+  );
+
+const notSent = (
+  values: Record<string, string>,
+  message = "Your message wasn't sent. Please try again in a little while."
+): FormState => ({ status: "error", message, values });
+
+/** Ten an hour is plenty for a person, and slows down a script. */
+async function sendingTooOften() {
+  if (!hasDatabase()) return false;
+  try {
+    return await tooMany("form", 10, 60);
+  } catch (error) {
+    console.error("Form limit:", error);
+    return false;
+  }
+}
+
+const messageSchema = z.object({
+  name,
+  email,
+  phone,
   topic: z.string(),
   message: z.string().trim().min(1, "Write a short message.").max(5000),
 });
 
-type Field = keyof z.infer<typeof schema>;
-
-export type ContactState = {
-  status: "idle" | "sent" | "error";
-  message?: string;
-  errors?: Partial<Record<Field, string[]>>;
-  values?: Partial<Record<Field, string>>;
-};
-
 export async function sendMessage(
-  _previous: ContactState,
+  _previous: FormState,
   formData: FormData
-): Promise<ContactState> {
-  const text = (key: string) => String(formData.get(key) ?? "");
-  const values = {
-    name: text("name"),
-    email: text("email"),
-    phone: text("phone"),
-    topic: text("topic"),
-    message: text("message"),
-  };
+): Promise<FormState> {
+  const values = read(formData, Object.keys(messageSchema.shape));
 
   // Honeypot: people never see this field, so only bots fill it in.
-  if (text("website")) return { status: "sent" };
+  if (formData.get("website")) return { status: "sent" };
 
-  const parsed = schema.safeParse(values);
-  if (!parsed.success) {
+  const parsed = messageSchema.safeParse(values);
+  if (!parsed.success)
     return {
       status: "error",
       errors: parsed.error.flatten().fieldErrors,
       values,
     };
-  }
-
-  const failed: ContactState = {
-    status: "error",
-    message: "Your message wasn't sent. Please try again in a little while.",
-    values,
-  };
-
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-    console.error(
-      "Contact form: set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL."
-    );
-    return failed;
-  }
+  if (await sendingTooOften())
+    return notSent(values, "You've sent several messages. Please try again in an hour.");
 
   const { name, email, phone, topic, message } = parsed.data;
   const subject =
     contactTopics.find((t) => t.value === topic)?.label ?? "Website message";
 
-  try {
-    const { error } = await new Resend(RESEND_API_KEY).emails.send({
-      from: CONTACT_FROM_EMAIL,
-      to: CONTACT_TO_EMAIL,
+  const delivered = await deliver(
+    () =>
+      topic === "donate"
+        ? db.donation.create({
+            data: { name, email, phone: phone || null, note: message },
+          })
+        : db.message.create({
+            data: { name, email, phone: phone || null, subject, text: message },
+          }),
+    {
+      subject: `${subject} (${name})`,
       replyTo: email,
-      subject: `${subject} (${name.replace(/\s+/g, " ")})`,
       text: `From: ${name} <${email}>\n${phone ? `Phone: ${phone}\n` : ""}Subject: ${subject}\n\n${message}`,
-    });
-    if (error) throw error;
-    return { status: "sent" };
-  } catch (error) {
-    console.error("Contact form: sending failed", error);
-    return failed;
+    }
+  );
+  return delivered ? { status: "sent" } : notSent(values);
+}
+
+const applicationSchema = z.object({
+  kind: z.enum(["FUNDING", "VOLUNTEER", "OPPORTUNITY"]),
+  opportunity: z.string().max(200),
+  name,
+  email,
+  phone,
+  organization: short,
+  location: short,
+  amount: short,
+  message: z.string().trim().min(1, "Tell us a little more.").max(8000),
+});
+
+const MAX_FILE = 3 * 1024 * 1024;
+const fileTypes = [
+  { ext: "pdf", type: "application/pdf", starts: "25504446" },
+  { ext: "doc", type: "application/msword", starts: "d0cf11e0" },
+  {
+    ext: "docx",
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    starts: "504b0304",
+  },
+];
+
+/** Checks the file's contents as well as its name. */
+async function readFile(formData: FormData) {
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return {};
+  if (file.size > MAX_FILE) return { error: "Choose a file smaller than 3 MB." };
+  const data = Buffer.from(await file.arrayBuffer());
+  const match = fileTypes.find(
+    ({ ext, starts }) =>
+      file.name.toLowerCase().endsWith(`.${ext}`) &&
+      data.subarray(0, 4).toString("hex") === starts
+  );
+  if (!match) return { error: "Choose a PDF or Word document." };
+  return { file: { name: file.name.slice(-120), type: match.type, data } };
+}
+
+export async function sendApplication(
+  _previous: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const values = read(formData, Object.keys(applicationSchema.shape));
+  if (formData.get("website")) return { status: "sent" };
+
+  const parsed = applicationSchema.safeParse(values);
+  const { file, error } = await readFile(formData);
+  if (!parsed.success || error)
+    return {
+      status: "error",
+      errors: {
+        ...parsed.error?.flatten().fieldErrors,
+        ...(error && { file: [error] }),
+      },
+      values,
+    };
+
+  const { kind, opportunity: slug, ...details } = parsed.data;
+  let subject = kind === "FUNDING" ? "Funding request" : "Volunteer application";
+  let opportunityId: string | null = null;
+  if (kind === "OPPORTUNITY") {
+    const opportunity = await getOpportunity(slug).catch(() => null);
+    if (!opportunity)
+      return notSent(values, "This listing has closed, so we can't accept new applications for it.");
+    opportunityId = opportunity.id;
+    subject = opportunity.title;
   }
+  if (await sendingTooOften())
+    return notSent(values, "You've sent several applications. Please try again in an hour.");
+
+  const optional = (text: string) => text || null;
+  const delivered = await deliver(
+    () =>
+      db.application.create({
+        data: {
+          kind,
+          opportunityId,
+          subject,
+          name: details.name,
+          email: details.email,
+          phone: optional(details.phone),
+          organization: optional(details.organization),
+          location: optional(details.location),
+          amount: optional(details.amount),
+          message: details.message,
+          fileName: file?.name,
+          fileType: file?.type,
+          fileData: file && new Uint8Array(file.data),
+        } satisfies Prisma.ApplicationUncheckedCreateInput,
+      }),
+    {
+      subject: `${subject} (${details.name})`,
+      replyTo: details.email,
+      text: [
+        `${subject}\n`,
+        `Name: ${details.name}`,
+        `Email: ${details.email}`,
+        details.phone && `Phone: ${details.phone}`,
+        details.organization && `Organization: ${details.organization}`,
+        details.location && `Location: ${details.location}`,
+        details.amount && `Amount: ${details.amount}`,
+        `\n${details.message}`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      attachment: file && { filename: file.name, content: file.data },
+    }
+  );
+  return delivered
+    ? { status: "sent" }
+    : notSent(values, "Your application wasn't sent. Please try again in a little while.");
 }

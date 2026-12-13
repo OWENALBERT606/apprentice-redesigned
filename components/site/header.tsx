@@ -32,7 +32,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     >
       <Container className="flex h-20 items-center justify-between gap-6">
         <Brand />
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-9">
+        <nav aria-label="Main" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
           {navLinks.map((link) => {
             const exact = link.href === pathname;
             const active = exact || pathname.startsWith(`${link.href}/`);
@@ -56,12 +56,12 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             );
           })}
         </nav>
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <ArrowButton href={contactHref("donate")}>Donate</ArrowButton>
         </div>
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-lg border border-white/25 lg:hidden"
+          className="grid size-11 place-items-center rounded-lg border border-white/25 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -74,7 +74,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-0 top-full animate-in fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none border-t border-white/10 bg-brand-ink pb-6 shadow-xl lg:hidden"
+          className="absolute inset-x-0 top-full animate-in fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none border-t border-white/10 bg-brand-ink max-h-[calc(100dvh-5rem)] overflow-y-auto pb-6 shadow-xl xl:hidden"
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}
